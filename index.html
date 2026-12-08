@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>标准调幅 AM · 调制与解调交互课堂</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317243a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-family='Arial' font-weight='bold' fill='white'%3EAM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="progressBar" class="progress-bar"></div>
+  <aside class="sidebar" aria-label="站点导航">
+    <a class="brand" href="#top">
+      <span class="brand-mark">AM</span>
+      <span class="brand-text"><b>标准调幅 · 解调</b><small>通信原理 第二讲</small></span>
+    </a>
+    <nav class="nav" aria-label="章节导航">
+      <div class="nav-group">
+        <span class="nav-label">课堂流程</span>
+        <a href="#s0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>前测</span></a>
+        <a href="#s1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3Z"/></svg><span>为什么</span></a>
+        <a href="#s2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M6 17h13"/></svg><span>什么是</span></a>
+        <a href="#s2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10"/><path d="M8 5h4a4 4 0 0 1 4 4v1"/><path d="M8 19h4a4 4 0 0 0 4-4v-1"/></svg><span>如何解调</span></a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">实战与实验</span>
+        <a href="#battle" class="nav-hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 7.6-7 9.5-4-1.9-7-4.9-7-9.5V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>红蓝对抗</span></a>
+        <a href="#lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>实验台</span></a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">总结与评价</span>
+        <a href="#compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/></svg><span>对比</span></a>
+        <a href="#post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>后测</span></a>
+      </div>
+    </nav>
+    <button id="menuBtn" class="menu-btn" aria-label="展开导航" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </aside>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">发得出 → 收得到 → 解得开</div>
+        <h1>信号藏进载波里，<br />如何再把它<span>取回来</span>？</h1>
+        <p>自研小车收到了高频 AM 信号，却听不到原始语音。今天不做听众，做接收端工程师：亲手调参、选方案、攻防线，让音乐从载波里“现身”。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#battle">进入红蓝对抗</a>
+          <a class="btn ghost" href="#lab">打开实验台</a>
+        </div>
+        <div class="hero-meta"><span>学生：动手探究</span><span>教师：引导追问</span><span>目标：理解两种解调</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="wave-card">
+          <div class="wave-card-label">AM 已调信号</div>
+          <canvas id="heroWave" width="600" height="260"></canvas>
+          <div class="hero-envelope">虚线 = 信息所在的包络</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s0" class="section reveal">
+      <div class="section-head"><span class="step">环节 0</span><h2>前测 · 听见“藏起来”的音乐</h2><span class="badge audio-badge">音频对比</span></div>
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">学生任务</span>
+          <h3>先听 15 秒，再回答</h3>
+          <p>已调音频里明明藏着音乐，为什么耳朵听不到？把你的第一直觉写在心里，听完后面的实验再回来看。</p>
+          <div class="audio-row">
+            <button class="audio-btn" data-audio="original">▶ 原始音频示意</button>
+            <button class="audio-btn" data-audio="modulated">▶ AM 已调音频示意</button>
+            <button class="audio-btn stop-btn" data-audio="stop">■ 停止播放</button>
+          </div>
+        </article>
+        <article class="card insight">
+          <span class="tag teacher">老师引导</span>
+          <h3>通信链路只完成了一半</h3>
+          <p>调制把语音搬上高频，完成远距离传输；但高频信号无法直接被人耳识别。接收端必须把信息“搬回”低频。</p>
+          <div class="mini-chain"><span>语音</span><i>→</i><span>调制</span><i>→</i><span>高频传输</span><i>→</i><span class="missing">？</span><i>→</i><span>语音</span></div>
+          <p class="question">追问：如果接收机直接接喇叭，会听到什么？</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="s1" class="section reveal">
+      <div class="section-head"><span class="step">环节 1</span><h2>目标 · 为什么必须解调</h2><span class="badge">互为逆过程</span></div>
+      <div class="inverse-demo">
+        <div class="inverse-track"><span class="node base">基带 f(t)</span><i class="arrow red">调制 →</i><span class="node red">AM 高频</span><i class="arrow blue">← 解调</i><span class="node base">基带 f(t)</span></div>
+        <p class="summary-line"> 调制把信息装上“高频货车”，解调把货物从车上卸下来。<b>调制与解调是一对逆过程。</b></p>
+      </div>
+      <div class="focus-question"><span>本课核心问题</span><strong>如何把小车接收到的高频 AM 信号，还原成原始语音信号？</strong></div>
+    </section>
+
+    <section id="s2" class="section reveal">
+      <div class="section-head"><span class="step">环节 2</span><h2>导入 · 什么是解调</h2></div>
+      <article class="card definition-card">
+        <span class="tag">一句话定义</span>
+        <h3>从已调信号中取出基带信息</h3>
+        <p>解调是调制的逆过程：在接收端从高频已调波里恢复原始低频信号。</p>
+        <p class="fine">调制把语音“装车”搬上高频，解调则把信息从高频“卸货”，还原成原始语音。</p>
+      </article>
+    </section>
+
+    <section id="s2b" class="section reveal">
+      <div class="section-head"><span class="step">环节 3</span><h2>如何解调 · 两条路线</h2></div>
+      <p class="section-intro">信息藏在哪里，就从哪里下手：一条走频域，一条走时域。</p>
+      <div class="grid two">
+        <article class="card branch-b">
+          <span class="tag">路线 A · 频域</span>
+          <h3>相干解调 → 频谱二次搬移</h3>
+          <p>把被搬到 ±ω₀ 的频谱，用本地同步载波相乘，二次搬移回原点，再经低通滤波器（LPF）取出基带。</p>
+          <div class="route-chain"><b>相干解调</b><i>→</i><span>频域 · 二次搬移</span><i>→</i><span>乘法器 + LPF</span></div>
+          <button class="link-btn" data-scroll="#coherent">去看同步检波 ↓</button>
+        </article>
+        <article class="card branch-a">
+          <span class="tag">路线 B · 时域</span>
+          <h3>非相干解调 → 提取包络</h3>
+          <p>AM 波形的包络正跟着基带信号变化，用二极管 + 电容跟随包络，再去掉直流即可还原原始信号。</p>
+          <div class="route-chain"><b>非相干解调</b><i>→</i><span>时域 · 提取包络</span><i>→</i><span>包络检波器</span></div>
+          <button class="link-btn" data-scroll="#noncoherent">去看包络检波 ↓</button>
+        </article>
+      </div>
+      <div class="formula-strip">
+        <span>AM 已调信号</span>
+        <strong>s<sub>AM</sub>(t) = [A₀ + f(t)] · cos(ω₀t)</strong>
+        <small>高频载波负责“运货”，A₀ + f(t) 形成的包络才是要取出的信息。</small>
+      </div>
+    </section>
+
+    <section id="battle" class="section reveal battle-section">
+      <div class="section-head"><h2>红蓝对抗 · 调制 ↔ 解调实战</h2><span class="badge live">可反复挑战</span></div>
+      <div class="army-banner"><span class="red-side">红方 · 调制（发送端）</span><span class="versus">VS</span><span class="blue-side">蓝方 · 解调（接收端）</span></div>
+      <div class="grid two battle-grid">
+        <article class="card red-card">
+          <span class="tag">STEP 1 · 红方登场</span>
+          <h3>设定发射参数，生成 AM 信号</h3>
+          <div class="control-grid">
+            <label>基带频率 f<sub>s</sub> <output id="bFsVal">2</output> Hz<input id="bFs" type="range" min="1" max="5" step="0.5" value="2" /></label>
+            <label>调制度 m <output id="bModVal">0.70</output><input id="bMod" type="range" min="0.1" max="1.3" step="0.05" value="0.7" /></label>
+            <label>载波频率 f<sub>c</sub> <output id="bFcVal">40</output> Hz<input id="bFc" type="range" min="20" max="80" step="5" value="40" /></label>
+            <label>信道噪声 <output id="bNoiseVal">0.08</output><input id="bNoise" type="range" min="0" max="0.8" step="0.02" value="0.08" /></label>
+          </div>
+          <div class="mini-wave"><canvas id="battleWave" width="640" height="190"></canvas></div>
+          <div class="battle-calc">
+            <div class="calc-formula">s<sub>AM</sub>(t) = [A₀ + f(t)] · cos(ω₀t)</div>
+            <div class="calc-lines">
+              <span>A₀ = m · A<sub>f</sub> = <b id="calcMod">0.70</b> × <b id="calcAmp">1.00</b> = <b id="calcA0">0.70</b></span>
+              <span>包络可跟随判据：n ≤ A₀/√2 = <b id="calcTh">0.49</b></span>
+              <span>当前信道噪声 n = <b id="calcNoise">0.08</b> → <b id="calcJudge">门限内</b></span>
+            </div>
+          </div>
+          <p class="fine">虚线为门限 ±A₀/√2；噪声超出虚线区域即触发门限效应。观察：外轮廓仍保留着基带的形状。</p>
+        </article>
+        <article class="card blue-card">
+          <span class="tag">STEP 2 · 蓝方应战</span>
+          <h3>选择你的解调方案</h3>
+          <div class="choice-row">
+            <button class="choice active" data-method="noncoherent"><b>非相干</b><small>时域 · 包络检波</small></button>
+            <button class="choice" data-method="coherent"><b>相干</b><small>频域 · 同步检波</small></button>
+          </div>
+          <div id="syncControls" class="sync-controls hidden">
+            <label>本地载波频率 <output id="bSyncFVal">25</output> Hz<input id="bSyncF" type="range" min="20" max="80" step="5" value="25" /></label>
+            <label>相位误差 <output id="bSyncPVal">1.00</output> rad<input id="bSyncP" type="range" min="0" max="3.14" step="0.01" value="1" /></label>
+          </div>
+          <div class="battle-actions"><button id="attackBtn" class="btn primary">发起解调挑战</button><button id="randomBtn" class="btn ghost">随机开局</button></div>
+          <div id="battleResult" class="battle-result idle"><b>等待挑战</b><span>先选方案，再点击“发起解调挑战”。</span></div>
+          <div class="threshold-concept"><b>门限效应</b>：包络检波时，若噪声幅度超过 A₀/√2，噪声与载波相当，包络被淹没，输出不是缓慢变差而是<b>突然严重失真</b>。这是包络检波的固有短板。</div>
+          <div class="score-line">蓝方得分 <strong id="blueScore">0</strong> · 红方得分 <strong id="redScore">0</strong></div>
+        </article>
+      </div>
+      <div class="score-formula">
+        <div class="score-formula-head"><span class="tag">计分规则</span><b>每轮满分 10 分，得分由解调质量 η 决定</b></div>
+        <div class="score-formula-body">
+          <div class="formula-block">
+            <span>非相干 · 包络检波</span>
+            <strong>η = max(0, 1 − n / (A₀/√2))</strong>
+            <small>A₀ = m·A<sub>f</sub>。n ≤ A₀/√2 时 η &gt; 0；n 超门限则 η = 0。</small>
+          </div>
+          <div class="formula-block">
+            <span>相干 · 同步检波</span>
+            <strong>η = max(0, 1 − |Δf| / 2 − φ / 0.2)</strong>
+            <small>Δf = |本地频率 − 发送频率|，φ = 相位误差；失同步越严重 η 越小。</small>
+          </div>
+          <div class="formula-result">
+            <span>本轮计分</span>
+            <strong>蓝方 = round(10η)，红方 = 10 − 蓝方</strong>
+            <small>η &gt; 0 蓝方胜；η = 0 红方胜。</small>
+          </div>
+        </div>
+      </div>
+      <div class="thought-card">
+        <span class="tag teacher">思政点拨 · 条件修正</span>
+        <p>相干解调失败？不是方案错了，而是<b>本地载波没有与发送载波同频同相</b>。校准频率与相位后再次挑战。而非相干路线无需同步：从矿石收音机到山区应急广播，极简电路把预警送到每个角落——简单可靠，也是一种工程担当。</p>
+      </div>
+    </section>
+
+    <section id="lab" class="section reveal lab-section">
+      <div class="section-head"><span class="step">环节 4</span><h2>贯穿式信号实验台</h2><span class="badge">实时联动</span></div>
+      <p class="section-intro">拖动滑块，时域波形、频谱和解调结果同步重绘。先看现象，再对照结论。</p>
+      <div class="lab-shell">
+        <aside class="lab-controls">
+          <div class="control-title">信号参数 <button id="resetBtn" class="tiny-btn">重置</button></div>
+          <label>基带频率 <output id="fsVal">2</output> Hz<input id="fs" type="range" min="1" max="5" step="0.5" value="2" /></label>
+          <label>基带幅度 <output id="ampVal">1</output><input id="amp" type="range" min="0.2" max="1.5" step="0.05" value="1" /></label>
+          <label>载波频率 <output id="fcVal">40</output> Hz<input id="fc" type="range" min="20" max="80" step="5" value="40" /></label>
+          <label>载波幅度 <output id="carrierAmpVal">1</output><input id="carrierAmp" type="range" min="0.4" max="1.5" step="0.05" value="1" /></label>
+          <label>直流 / 调制度 <output id="modVal">0.70</output><input id="mod" type="range" min="0.1" max="1.3" step="0.05" value="0.7" /></label>
+          <label>噪声幅度 <output id="noiseVal">0.08</output><input id="noise" type="range" min="0" max="0.8" step="0.02" value="0.08" /></label>
+          <label>相位误差 <output id="phaseVal">0</output> rad<input id="phase" type="range" min="0" max="3.14" step="0.01" value="0" /></label>
+          <label>频率误差 <output id="ferrVal">0</output> Hz<input id="ferr" type="range" min="0" max="5" step="1" value="0" /></label>
+          <label>LPF 截止 <output id="lpfVal">8</output> Hz<input id="lpf" type="range" min="3" max="15" step="1" value="8" /></label>
+          <div class="play-controls">
+            <button id="playBtn" class="tiny-btn">暂停动画</button>
+            <button id="stepPrevBtn" class="tiny-btn">上一步</button>
+            <button id="stepNextBtn" class="tiny-btn">下一步</button>
+          </div>
+          <button id="toggleNoteBtn" class="tiny-btn wide">显示 / 隐藏公式注解</button>
+        </aside>
+        <div class="lab-visual">
+          <div class="lab-status"><b id="labStageName">调制：生成已调信号</b><span id="labHint">学生观察：包络如何跟随基带？</span></div>
+          <div class="plot-grid">
+            <figure><figcaption>① 原始基带 f(t)</figcaption><canvas class="plot" id="plotBase" width="700" height="180"></canvas></figure>
+            <figure><figcaption>② AM 已调 + 信道噪声</figcaption><canvas class="plot" id="plotAM" width="700" height="180"></canvas></figure>
+            <figure><figcaption>③ 非相干解调（包络检波）</figcaption><canvas class="plot" id="plotEnv" width="700" height="180"></canvas></figure>
+            <figure><figcaption>④ 相干解调（乘法 + LPF）</figcaption><canvas class="plot" id="plotCoh" width="700" height="180"></canvas></figure>
+          </div>
+          <div class="plot-grid spectrum-grid">
+            <figure><figcaption>AM 频域示意 |S<sub>AM</sub>(ω)|</figcaption><canvas class="plot spectrum" id="plotSpecAM" width="700" height="160"></canvas></figure>
+            <figure><figcaption>相干乘法后频谱 · 失同步会偏移 / 崩塌</figcaption><canvas class="plot spectrum" id="plotSpecCoh" width="700" height="160"></canvas></figure>
+          </div>
+          <div id="formulaNote" class="formula-note">s<sub>AM</sub>(t) = [A₀ + f(t)]cos(ω₀t)　→　包络 e(t) ≈ A₀ + f(t)　→　相干乘法：s<sub>AM</sub>(t)·cos[(ω₀+Δω)t+φ] 经 LPF 后得到与同步误差相关的基带分量。</div>
+          <div class="audio-row lab-audio">
+            <button class="audio-btn" data-audio="original">▶ 原始</button>
+            <button class="audio-btn" data-audio="modulated">▶ 已调</button>
+            <button class="audio-btn" data-audio="demodulated">▶ 解调还原</button>
+            <button class="audio-btn stop-btn" data-audio="stop">■ 停止播放</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiments" class="section reveal">
+      <div class="section-head"><span class="step">实验验证</span><h2>参数扫描 · 自己看出规律</h2></div>
+      <div class="tab-row" role="tablist">
+        <button class="tab active" data-lab="noncoherent" role="tab">非相干：3 组维度</button>
+        <button class="tab" data-lab="coherent" role="tab">相干：4 组维度</button>
+      </div>
+      <div id="expList" class="exp-list"></div>
+    </section>
+
+    <section id="blocks" class="section reveal">
+      <div class="section-head"><span class="step">框图联动</span><h2>两种解调方法的系统框图</h2><small>点击模块，联看上方波形</small></div>
+      <div class="grid two">
+        <article class="card block-card" id="noncoherent">
+          <span class="tag branch-a">非相干 · 时域</span>
+          <h3>包络检波：跟随轮廓，去掉直流</h3>
+          <div class="flow" data-flow="noncoherent">
+            <button class="flow-node" data-node="0">AM 输入</button><i>→</i>
+            <button class="flow-node" data-node="1">BPF</button><i>→</i>
+            <button class="flow-node" data-node="2">包络检波器<br /><small>二极管 + RC</small></button><i>→</i>
+            <button class="flow-node" data-node="3">LPF</button><i>→</i>
+            <button class="flow-node" data-node="4">输出 f(t)</button>
+          </div>
+          <div id="nodeNoteEnv" class="node-note">AM 输入：高频载波的幅度轮廓正携带基带信息。</div>
+        </article>
+        <article class="card block-card" id="coherent">
+          <span class="tag branch-b">相干 · 频域</span>
+          <h3>同步检波：二次搬移，低通取回</h3>
+          <div class="flow" data-flow="coherent">
+            <button class="flow-node" data-node="0">AM 输入</button><i>→</i>
+            <button class="flow-node" data-node="1">BPF</button><i>→</i>
+            <button class="flow-node" data-node="2">乘法器 ×<br /><small>同步载波</small></button><i>→</i>
+            <button class="flow-node" data-node="3">LPF</button><i>→</i>
+            <button class="flow-node" data-node="4">输出 f(t)</button>
+          </div>
+          <div id="nodeNoteCoh" class="node-note">AM 输入：频谱位于 ±ω₀ 附近。</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="compare" class="section reveal">
+      <div class="section-head"><span class="step">工程取舍</span><h2>没有“最好”，只有“最适合”</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>维度</th><th>非相干解调（包络检波）</th><th>相干解调（同步检波）</th></tr></thead>
+          <tbody>
+            <tr><td>核心思维</td><td>时域：跟踪 AM 包络轮廓</td><td>频域：频谱搬回原点 + 滤波</td></tr>
+            <tr><td>核心操作</td><td>二极管峰值检波 + RC 充放电</td><td>乘法器 × 本地载波 + LPF</td></tr>
+            <tr><td>小噪声</td><td>可还原，简单够用</td><td>准确还原</td></tr>
+            <tr><td>大噪声</td><td>包络被淹没，门限效应明显</td><td>抗扰强，仅高噪声下轻微失真</td></tr>
+            <tr><td>电路 / 成本</td><td>极简、便宜；无需同步</td><td>复杂、成本高；必须同频同相</td></tr>
+            <tr><td>典型场景</td><td>应急广播、矿石收音机、老式 AM 收音机</td><td>卫星通信、远距离与强干扰场景</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two scene-grid">
+        <article class="card scene-a"><span class="tag">场景 A · 山区应急广播</span><h3>选非相干：简单可靠的力量</h3><p>广覆盖、低成本、易部署；二极管 + 电容 + 电阻即可工作。矿石收音机甚至不用电池——技术不一定要高大上，能稳定服务更多人才有温度。</p></article>
+        <article class="card scene-b"><span class="tag">场景 B · 卫星通信</span><h3>选相干：高效抗扰的精度</h3><p>远距离、噪声恶劣的环境下，同步检波的抗噪声性能显著更好，把微弱信号精准送回地面。</p></article>
+      </div>
+    </section>
+
+    <section id="summary" class="section reveal">
+      <div class="section-head"><span class="step">课堂小结</span><h2>四句话带走</h2></div>
+      <div class="summary-grid">
+        <div><b>01</b><span>解调是调制的逆过程</span></div>
+        <div><b>02</b><span>包络检波简单易用，但有门限效应</span></div>
+        <div><b>03</b><span>相干解调抗扰更强，同步是核心条件</span></div>
+        <div><b>04</b><span>工程上没有最好，只有最适合</span></div>
+      </div>
+    </section>
+
+    <section id="post" class="section reveal">
+      <div class="section-head"><span class="step">环节 5 · 后测</span><h2>课堂讨论</h2></div>
+      <div class="discussion">
+        <h3>讨论题：小车的工程取舍</h3>
+        <ol>
+          <li>若自研小车作为山区应急广播接收终端，如何权衡“解调可靠性、设备简易性、信号还原清晰度”？</li>
+          <li>包络检波与相干解调，哪种更适合山区应急广播？</li>
+          <li>如何降低门限效应对应急播报的影响？</li>
+          <li>作为通信工程师，如何在可靠、简易、清晰之间做工程取舍？</li>
+        </ol>
+        <p class="answer-hint"><b>参考落点：</b>非相干解调贴合广覆盖、低成本、易部署；同时可通过提高信噪比、自动增益控制、限幅与合理门限设计降低门限效应。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>标准调幅 AM · 交互教学网页</span><span>探通信原理 · 守频谱资源 · 践工程担当</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
