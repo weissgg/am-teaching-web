@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-label="包络检波器电路：输入 sAM(t)，经二极管、并联 RC 到输出 e(t)≈A0+f(t)">
+<rect width="760" height="310" rx="18" fill="#fbfcfe"/>
+<g fill="none" stroke="#16202e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="34" y1="122" x2="142" y2="122"/>
+  <line x1="238" y1="122" x2="330" y2="122"/>
+  <line x1="330" y1="122" x2="330" y2="168"/>
+  <path d="M330,168 l-16,7 32,14 -32,14 32,14 -32,14 32,14 -16,7"/>
+  <line x1="330" y1="252" x2="330" y2="270"/>
+  <line x1="330" y1="270" x2="500" y2="270"/>
+  <line x1="500" y1="270" x2="500" y2="240"/>
+  <line x1="470" y1="122" x2="470" y2="164"/>
+  <line x1="470" y1="164" x2="470" y2="210"/>
+  <line x1="438" y1="210" x2="502" y2="210"/>
+  <line x1="438" y1="222" x2="502" y2="222"/>
+  <line x1="470" y1="222" x2="470" y2="270"/>
+  <line x1="562" y1="270" x2="562" y2="122"/>
+  <line x1="470" y1="122" x2="690" y2="122"/>
+  <line x1="562" y1="270" x2="600" y2="270"/>
+  <line x1="586" y1="278" x2="614" y2="278"/>
+  <line x1="590" y1="286" x2="610" y2="286"/>
+  <line x1="594" y1="294" x2="606" y2="294"/>
+</g>
+<g fill="#eef4ff" stroke="#2d6cdf" stroke-width="3.2" stroke-linejoin="round">
+  <polygon points="142,92 142,152 208,122"/>
+  <line x1="208" y1="88" x2="208" y2="156" stroke="#2d6cdf" stroke-width="4"/>
+</g>
+<g fill="#ffffff" stroke="#2d6cdf" stroke-width="3">
+  <circle cx="34" cy="122" r="7"/><circle cx="690" cy="122" r="7"/>
+</g>
+<g font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" fill="#16202e" font-size="22">
+  <text x="16" y="90" font-family="Georgia, serif" font-size="24">s<tspan baseline-shift="sub" font-size="15">AM</tspan>(t)</text>
+  <text x="238" y="74" fill="#2d6cdf" font-size="21" font-weight="700">输入</text>
+  <text x="298" y="196" font-weight="700">R</text>
+  <text x="508" y="204" font-weight="700">C</text>
+  <text x="520" y="88" font-family="Georgia, serif" font-size="24">e(t) ≈ A<tspan baseline-shift="sub" font-size="15">0</tspan> + f(t)</text>
+  <text x="470" y="64" fill="#2d6cdf" font-size="21" font-weight="700">输出包络</text>
+  <text x="126" y="184" fill="#2d6cdf" font-size="19" font-weight="700">二极管</text>
+  <text x="536" y="302" fill="#5d6b7d" font-size="17">RC 滤波 · 去直流 → f(t)</text>
+</g>
+<path d="M180 188 C180 176 182 168 186 160" fill="none" stroke="#2d6cdf" stroke-width="2" stroke-dasharray="3 4"/>
+</svg>
