@@ -33,6 +33,7 @@
 - 页面入口 `index.html` 约 62 KB，样式与脚本分离加载。
 - 图片使用懒加载，滚动到相应章节时才请求。
 - 音频不在首屏预加载；点击音频按钮或发起挑战时才读取对应文件。
+- 音频与图片通过 jsDelivr CDN（`gcore.jsdelivr.net`）加载，CSS/JS 仍由 GitHub Pages 提供；媒体地址中的 `weissgg/am-teaching-web@main` 需与本仓库保持一致。
 - 各类资源采用独立文件，可被浏览器缓存，后续访问无需重复下载全部内容。
 
 ## 部署到 GitHub Pages
