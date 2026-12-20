@@ -21,6 +21,7 @@
 ├── audio1.wav / audio2.wav / audio3.wav                  # 三组接收音频
 ├── audio1-demod.wav / audio2-demod.wav / audio3-demod.wav # 解调后音频
 ├── audio3-demod-threshold.wav     # 音频3门限失真输出
+├── *-web.mp3                      # 网页播放用的轻量音频（共约 550 KB）
 ├── .nojekyll                      # 让 GitHub Pages 直接按静态文件发布
 ├── .gitignore
 └── README.md
@@ -33,6 +34,7 @@
 - 页面入口 `index.html` 约 62 KB，样式与脚本分离加载。
 - 图片使用懒加载，滚动到相应章节时才请求。
 - 音频不在首屏预加载；点击音频按钮或发起挑战时才读取对应文件。
+- 网页播放使用约 550 KB 的 `*-web.mp3` 轻量版本；原始 `*.wav` 保留在仓库中供下载或再加工。`audio1/2/3-web.mp3` 为保持浏览器可听，将载波分别下移至 5.5 / 4.5 / 3.5 kHz 后压缩，时长与包络不变。
 - 音频与图片通过 jsDelivr CDN（`gcore.jsdelivr.net`）加载，CSS/JS 仍由 GitHub Pages 提供；媒体地址中的 `weissgg/am-teaching-web@main` 需与本仓库保持一致。
 - 各类资源采用独立文件，可被浏览器缓存，后续访问无需重复下载全部内容。
 
@@ -42,7 +44,7 @@
 
 1. 在 GitHub 新建一个**公开仓库**，例如 `am-teaching-web`。
 2. 进入仓库首页，点击 **Add file → Upload files**。
-3. 把本文件夹中的**全部文件**上传到仓库根目录并提交：包括 `index.html`、`styles.css`、`app.js`、全部 `.png` / `.svg` / `.wav` 资源，以及 `.nojekyll`、`.gitignore`、`README.md`。
+3. 把本文件夹中的**全部文件**上传到仓库根目录并提交：包括 `index.html`、`styles.css`、`app.js`、全部 `.png` / `.svg` / `.wav` / `*-web.mp3` 资源，以及 `.nojekyll`、`.gitignore`、`README.md`。
 4. 打开仓库 **Settings → Pages**。
 5. 在 **Build and deployment** 中设置：
    - **Source**：`Deploy from a branch`
