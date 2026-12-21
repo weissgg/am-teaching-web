@@ -1900,13 +1900,13 @@
         p19SetCopy(p19OuterRight, 761.8, 502, 1, 1);
         p19SetCopy(p19InnerLeft, 438.5, 502, .65, 0);
         p19SetCopy(p19InnerRight, 761.8, 502, .65, 0);
-        p19SetCopy(p19Merged, 605.5, 502, .55, 0);
+        p19SetCopy(p19Merged, 600, 502, .55, 0);
       } else {
         p19SetCopy(p19OuterLeft, 274.2, 502, .65, 1);
         p19SetCopy(p19OuterRight, 925.7, 502, .65, 1);
-        p19SetCopy(p19InnerLeft, 605.5, 502, .65, 0);
-        p19SetCopy(p19InnerRight, 605.5, 502, .65, 0);
-        p19SetCopy(p19Merged, 605.5, 502, 1, 1);
+        p19SetCopy(p19InnerLeft, 600, 502, .65, 0);
+        p19SetCopy(p19InnerRight, 600, 502, .65, 0);
+        p19SetCopy(p19Merged, 600, 502, 1, 1);
       }
       p19BoxReveal.setAttribute('height', st >= 3 ? '90' : '0');
     }
@@ -1963,16 +1963,16 @@
         const e = p19Ease(p);
         p19SetCopy(p19OuterLeft, 438.5 + (274.2 - 438.5) * e, 502, .65, 1);
         p19SetCopy(p19OuterRight, 761.8 + (925.7 - 761.8) * e, 502, .65, 1);
-        p19SetCopy(p19InnerLeft, 438.5 + (605.5 - 438.5) * e, 502, .65, 1);
-        p19SetCopy(p19InnerRight, 761.8 + (605.5 - 761.8) * e, 502, .65, 1);
+        p19SetCopy(p19InnerLeft, 438.5 + (600 - 438.5) * e, 502, .65, 1);
+        p19SetCopy(p19InnerRight, 761.8 + (600 - 761.8) * e, 502, .65, 1);
       });
       if (!ok) return false;
       // 原点两份叠加：由小到大浮现为一份完整的基带副本。
-      p19SetCopy(p19InnerLeft, 605.5, 502, .65, 0);
-      p19SetCopy(p19InnerRight, 605.5, 502, .65, 0);
+      p19SetCopy(p19InnerLeft, 600, 502, .65, 0);
+      p19SetCopy(p19InnerRight, 600, 502, .65, 0);
       ok = await p19Tween(token, 500, (p) => {
         const e = p19Ease(p);
-        p19SetCopy(p19Merged, 605.5, 502, .55 + .45 * e, e);
+        p19SetCopy(p19Merged, 600, 502, .55 + .45 * e, e);
       });
       return ok;
     }
