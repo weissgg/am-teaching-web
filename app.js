@@ -1821,6 +1821,244 @@
     if (playBtn) playBtn.textContent = '播放动画';
   }
 
+  /* ==================================================================
+     十三、PPT 第19页动画复刻：相干解调——把频谱搬回原点
+     ================================================================== */
+  const p19Card = $('ppt19Card');
+  if (p19Card) {
+    const p19Svg = $('ppt19Svg');
+    const p19Next = $('ppt19Next');
+    const p19Play = $('ppt19Play');
+    const p19Reset = $('ppt19Reset');
+    const p19StepLabel = $('ppt19StepLabel');
+    const p19Hint = $('ppt19Hint');
+    const p19TopOrig = $('ppt19TopOrig');
+    const p19TopLeft = $('ppt19TopLeft');
+    const p19TopRight = $('ppt19TopRight');
+    const p19OuterLeft = $('ppt19BottomOuterLeft');
+    const p19OuterRight = $('ppt19BottomOuterRight');
+    const p19InnerLeft = $('ppt19BottomInnerLeft');
+    const p19InnerRight = $('ppt19BottomInnerRight');
+    const p19Merged = $('ppt19BottomMerged');
+    const p19LabelF = $('ppt19LabelF');
+    const p19TopLabelReveal = $('ppt19TopLabelReveal');
+    const p19BoxReveal = $('ppt19BoxReveal');
+    const p19Reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const p19Labels = [
+      '初始 · 调制回顾',
+      '第1步 / 3 · 调制搬到 ±ω₀',
+      '第2步 / 3 · 再乘载波，搬回原点',
+      '第3步 / 3 · LPF 取出基带'
+    ];
+    const p19Hints = [
+      'F(ω) + 2πA₀δω 与 C(ω) 卷积：在 −ω₀ 和 +ω₀ 各出现一份已调信号频谱。',
+      '第一段：基带频谱复制成两份，从 0 分别搬到 −ω₀、+ω₀，成为 S_AM(ω)。',
+      '第二段：S_AM(ω) 再与 C(ω) 相乘，−2ω₀、0、+2ω₀ 各有一份；原点处两份基带副本叠加。',
+      '第三段：虚线框（LPF）只留下原点附近的基带副本，高频副本被滤除——频谱搬回原点。'
+    ];
+    let p19Step = 0;
+    let p19Busy = false;
+    let p19Token = 0;
+
+    const p19SetCopy = (el, x, y, sy, opacity) => {
+      if (!el) return;
+      el.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(1 ' + sy + ')');
+      el.setAttribute('opacity', String(opacity));
+    };
+    const p19Ease = (p) => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const p19Tween = (token, duration, step) => new Promise((resolve) => {
+      let start = 0;
+      const tick = (now) => {
+        if (token !== p19Token) { resolve(false); return; }
+        if (!start) start = now;
+        const p = Math.min(1, (now - start) / duration);
+        step(p);
+        if (p < 1) window.requestAnimationFrame(tick); else resolve(true);
+      };
+      window.requestAnimationFrame(tick);
+    });
+    const p19Wait = (ms, token) => new Promise((resolve) => {
+      window.setTimeout(() => resolve(token === p19Token), ms);
+    });
+
+    function p19ApplyState(st) {
+      if (st < 1) {
+        p19SetCopy(p19TopOrig, 279, 300, 1, 1);
+        p19SetCopy(p19TopLeft, 279, 300, .65, 0);
+        p19SetCopy(p19TopRight, 279, 300, .65, 0);
+        p19LabelF.setAttribute('opacity', '1');
+        p19TopLabelReveal.setAttribute('height', '0');
+      } else {
+        p19SetCopy(p19TopOrig, 279, 300, .65, 0);
+        p19SetCopy(p19TopLeft, 145, 300, .65, 1);
+        p19SetCopy(p19TopRight, 413, 300, .65, 1);
+        p19LabelF.setAttribute('opacity', '0');
+        p19TopLabelReveal.setAttribute('height', '47');
+      }
+      if (st < 2) {
+        p19SetCopy(p19OuterLeft, 438.5, 502, 1, 1);
+        p19SetCopy(p19OuterRight, 761.8, 502, 1, 1);
+        p19SetCopy(p19InnerLeft, 438.5, 502, .65, 0);
+        p19SetCopy(p19InnerRight, 761.8, 502, .65, 0);
+        p19SetCopy(p19Merged, 605.5, 502, .55, 0);
+      } else {
+        p19SetCopy(p19OuterLeft, 274.2, 502, .65, 1);
+        p19SetCopy(p19OuterRight, 925.7, 502, .65, 1);
+        p19SetCopy(p19InnerLeft, 605.5, 502, .65, 0);
+        p19SetCopy(p19InnerRight, 605.5, 502, .65, 0);
+        p19SetCopy(p19Merged, 605.5, 502, 1, 1);
+      }
+      p19BoxReveal.setAttribute('height', st >= 3 ? '90' : '0');
+    }
+
+    function p19Sync() {
+      p19StepLabel.textContent = p19Labels[p19Step];
+      p19Hint.textContent = p19Hints[p19Step];
+      p19Next.disabled = p19Busy || p19Step >= 3;
+      p19Play.disabled = p19Busy;
+      p19Play.textContent = p19Busy ? '播放中…' : (p19Step >= 3 ? '↻ 再播整段' : '▶ 播放整段');
+    }
+
+    async function p19Phase1(token) {
+      p19TopLabelReveal.setAttribute('height', '0');
+      let ok = await p19Tween(token, 1000, (p) => {
+        const e = p19Ease(p);
+        const sy = 1 - .35 * e;
+        p19SetCopy(p19TopOrig, 279, 300, sy, 1 - p);
+        p19SetCopy(p19TopLeft, 279, 300, sy, p);
+        p19SetCopy(p19TopRight, 279, 300, sy, p);
+        // PPT 中左侧 F(ω)+… 的公式标签由“擦除”先退场，频谱副本随后才分开。
+        p19LabelF.setAttribute('opacity', String(Math.max(0, 1 - p / .32)));
+      });
+      if (!ok) return false;
+      p19SetCopy(p19TopOrig, 279, 300, .65, 0);
+      p19LabelF.setAttribute('opacity', '0');
+      const moving = p19Tween(token, 1000, (p) => {
+        const e = p19Ease(p);
+        p19SetCopy(p19TopLeft, 279 + (145 - 279) * e, 300, .65, 1);
+        p19SetCopy(p19TopRight, 279 + (413 - 279) * e, 300, .65, 1);
+      });
+      const revealing = p19Tween(token, 500, (p) => {
+        p19TopLabelReveal.setAttribute('height', String(47 * p19Ease(p)));
+      });
+      ok = await moving;
+      if (!ok) return false;
+      ok = await revealing;
+      return ok;
+    }
+
+    async function p19Phase2(token) {
+      // 原图：上下两处副本先纵向压扁，作为四份新副本的起点。
+      let ok = await p19Tween(token, 250, (p) => {
+        const e = p19Ease(p);
+        const sy = 1 - .35 * e;
+        p19SetCopy(p19OuterLeft, 438.5, 502, sy, 1);
+        p19SetCopy(p19OuterRight, 761.8, 502, sy, 1);
+        p19SetCopy(p19InnerLeft, 438.5, 502, sy, e);
+        p19SetCopy(p19InnerRight, 761.8, 502, sy, e);
+      });
+      if (!ok) return false;
+      // S_AM × C：左边一份向左到 −2ω₀、一份向右到 0；右边镜像。
+      ok = await p19Tween(token, 2000, (p) => {
+        const e = p19Ease(p);
+        p19SetCopy(p19OuterLeft, 438.5 + (274.2 - 438.5) * e, 502, .65, 1);
+        p19SetCopy(p19OuterRight, 761.8 + (925.7 - 761.8) * e, 502, .65, 1);
+        p19SetCopy(p19InnerLeft, 438.5 + (605.5 - 438.5) * e, 502, .65, 1);
+        p19SetCopy(p19InnerRight, 761.8 + (605.5 - 761.8) * e, 502, .65, 1);
+      });
+      if (!ok) return false;
+      // 原点两份叠加：由小到大浮现为一份完整的基带副本。
+      p19SetCopy(p19InnerLeft, 605.5, 502, .65, 0);
+      p19SetCopy(p19InnerRight, 605.5, 502, .65, 0);
+      ok = await p19Tween(token, 500, (p) => {
+        const e = p19Ease(p);
+        p19SetCopy(p19Merged, 605.5, 502, .55 + .45 * e, e);
+      });
+      return ok;
+    }
+
+    async function p19Phase3(token) {
+      return p19Tween(token, 500, (p) => {
+        p19BoxReveal.setAttribute('height', String(90 * p19Ease(p)));
+      });
+    }
+
+    async function p19NextStep() {
+      if (p19Busy || p19Step >= 3) return;
+      const token = ++p19Token;
+      const from = p19Step;
+      p19Busy = true;
+      p19Sync();
+      let ok = false;
+      if (from === 0) ok = await p19Phase1(token);
+      else if (from === 1) ok = await p19Phase2(token);
+      else ok = await p19Phase3(token);
+      if (!ok || token !== p19Token) return;
+      p19Step = from + 1;
+      p19ApplyState(p19Step);
+      p19Busy = false;
+      p19Sync();
+    }
+
+    async function p19PlayAll() {
+      if (p19Busy) return;
+      const token = ++p19Token;
+      p19Busy = true;
+      p19Step = 0;
+      p19ApplyState(0);
+      p19Sync();
+      let ok = await p19Phase1(token);
+      if (!ok) return;
+      p19Step = 1;
+      p19ApplyState(1);
+      p19Sync();
+      if (!(await p19Wait(450, token))) return;
+      ok = await p19Phase2(token);
+      if (!ok) return;
+      p19Step = 2;
+      p19ApplyState(2);
+      p19Sync();
+      if (!(await p19Wait(300, token))) return;
+      ok = await p19Phase3(token);
+      if (!ok) return;
+      p19Step = 3;
+      p19ApplyState(3);
+      p19Busy = false;
+      p19Sync();
+    }
+
+    function p19ResetAll() {
+      p19Token += 1;
+      p19Busy = false;
+      p19Step = 0;
+      p19ApplyState(0);
+      p19Sync();
+    }
+
+    if (p19Reduce) {
+      p19Next.addEventListener('click', () => {
+        if (p19Busy || p19Step >= 3) return;
+        p19Step += 1;
+        p19ApplyState(p19Step);
+        p19Sync();
+      });
+      p19Play.addEventListener('click', () => {
+        p19Token += 1;
+        p19Busy = false;
+        p19Step = 3;
+        p19ApplyState(3);
+        p19Sync();
+      });
+      p19Reset.addEventListener('click', p19ResetAll);
+    } else {
+      p19Next.addEventListener('click', p19NextStep);
+      p19Play.addEventListener('click', p19PlayAll);
+      p19Reset.addEventListener('click', p19ResetAll);
+    }
+    p19ApplyState(0);
+    p19Sync();
+  }
+
   renderExperiments();
   syncBattleInputs();
   renderAll();
