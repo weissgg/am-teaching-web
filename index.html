@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f7f8fa" />
   <script>document.documentElement.className = 'js';</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317243a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-family='Arial' font-weight='bold' fill='white'%3EAM%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261221-purple-summary" />
+  <link rel="stylesheet" href="styles.css?v=20261221-ppt19" />
 </head>
 <body>
   <a class="skip-link" href="#top">跳到主内容</a>
@@ -270,184 +270,109 @@
       </div>
     </figure>
 
-  <article class="lec-card coh-card mod-shift-card" id="modulationShift">
-    <div class="coh-head">
+  <article class="lec-card coh-card ppt19-card" id="ppt19Card">
+    <div class="coh-head ppt19-head">
       <div>
-        <span class="eng-kicker">上节回望 · 调制</span>
-        <h3>调制：将基带频谱移至 ±ω₀</h3>
-        <p>时域乘上高频载波，频域便向两侧各移一份。播放动画，看基带频谱如何化为已调信号。</p>
-      </div>
-      <button type="button" class="btn ghost mod-shift-btn" id="modShiftPlay">▶ 播放调制动画</button>
-    </div>
-    <div class="coh-stage mod-shift-stage">
-      <svg id="modShiftSvg" viewBox="0 0 1200 700" role="img" aria-label="调制频谱搬移动画：基带频谱位于零频附近，乘以载波后分成两份副本，分别搬到负ω0和正ω0，得到已调信号的频谱">
-        <defs>
-          <marker id="modShiftAxisArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a8d"/></marker>
-          <marker id="modShiftPurpleArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cc7"/></marker>
-          <linearGradient id="modShiftFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c58f" stop-opacity=".5"/><stop offset="1" stop-color="#fff8ef" stop-opacity=".1"/></linearGradient>
-          <g id="modShiftCluster"><path d="M-66 0 C-56 -14 -48 -35 -35 -33 C-23 -31 -12 -10 0 -54 C12 -10 23 -31 35 -33 C48 -35 56 -14 66 0 Z" fill="url(#modShiftFill)" stroke="#eab16a" stroke-width="2.4" stroke-linejoin="round"/></g>
-          <g id="modShiftImpulse"><line x1="0" y1="-8" x2="0" y2="-72" stroke="#8b5cc7" stroke-width="4" marker-end="url(#modShiftPurpleArrow)"/></g>
-        </defs>
-        <rect width="1200" height="700" rx="18" fill="#fbfcfe"/>
-
-        <g font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="20">
-          <text x="42" y="44" font-weight="800" fill="#2d6cdf">① 基带信号</text>
-          <text x="250" y="44" font-weight="700" fill="#5b3a8a" font-family="Georgia, 'Noto Serif SC', serif" font-size="24">F(ω)</text>
-          <text x="920" y="44" fill="#6b7a8d" font-size="16">信息集中在 0 附近</text>
-        </g>
-        <line x1="50" y1="150" x2="1150" y2="150" stroke="#16202e" stroke-width="2.2" marker-end="url(#modShiftAxisArrow)"/>
-        <line x1="600" y1="86" x2="600" y2="164" stroke="#16202e" stroke-width="2"/>
-        <line x1="370" y1="150" x2="370" y2="82" stroke="#eadfce" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <line x1="830" y1="150" x2="830" y2="82" stroke="#eadfce" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <use href="#modShiftCluster" transform="translate(600 150) scale(.82)"/>
-        <g font-family="Georgia, 'Noto Serif SC', serif" font-size="20" fill="#16202e" text-anchor="middle">
-          <text x="370" y="184">−ω₀</text><text x="600" y="184">0</text><text x="830" y="184">ω₀</text><text x="1122" y="184">ω</text>
-        </g>
-
-        <g font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="20">
-          <text x="42" y="252" font-weight="800" fill="#8b5cc7">② 载波</text>
-          <text x="250" y="252" font-weight="700" fill="#5b3a8a" font-family="Georgia, 'Noto Serif SC', serif" font-size="24">C(ω)</text>
-          <text x="900" y="252" fill="#6b7a8d" font-size="16">频率为 ω₀ 的高频载波</text>
-        </g>
-        <line x1="50" y1="332" x2="1150" y2="332" stroke="#16202e" stroke-width="2.2" marker-end="url(#modShiftAxisArrow)"/>
-        <line x1="600" y1="270" x2="600" y2="346" stroke="#16202e" stroke-width="2"/>
-        <line x1="370" y1="332" x2="370" y2="270" stroke="#eadfce" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <line x1="830" y1="332" x2="830" y2="270" stroke="#eadfce" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <use href="#modShiftImpulse" transform="translate(370 332)"/>
-        <use href="#modShiftImpulse" transform="translate(830 332)"/>
-        <g font-family="Georgia, 'Noto Serif SC', serif" font-size="20" fill="#16202e" text-anchor="middle">
-          <text x="370" y="366">−ω₀</text><text x="600" y="366">0</text><text x="830" y="366">ω₀</text><text x="1122" y="366">ω</text>
-        </g>
-
-        <g font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="20">
-          <text x="42" y="428" font-weight="800" fill="#d94b45">③ 已调信号</text>
-          <text x="250" y="428" font-weight="700" fill="#5b3a8a" font-family="Georgia, 'Noto Serif SC', serif" font-size="24">S<tspan baseline-shift="sub" font-size="15">AM</tspan>(ω)</text>
-          <text x="760" y="428" fill="#6b7a8d" font-size="16">两份副本分别位于 ±ω₀</text>
-        </g>
-        <line x1="50" y1="560" x2="1150" y2="560" stroke="#16202e" stroke-width="2.2" marker-end="url(#modShiftAxisArrow)"/>
-        <line x1="600" y1="498" x2="600" y2="578" stroke="#16202e" stroke-width="2"/>
-        <line x1="370" y1="560" x2="370" y2="498" stroke="#eadfce" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <line x1="830" y1="560" x2="830" y2="498" stroke="#eadfce" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <g class="mod-shift-copy" id="modShiftCopyLeft" transform="translate(600 560) scale(.82)"><use href="#modShiftCluster"/></g>
-        <g class="mod-shift-copy" id="modShiftCopyRight" transform="translate(600 560) scale(.82)"><use href="#modShiftCluster"/></g>
-        <g class="mod-shift-arrows"><use href="#modShiftImpulse" transform="translate(370 560)"/><use href="#modShiftImpulse" transform="translate(830 560)"/></g>
-        <g font-family="Georgia, 'Noto Serif SC', serif" font-size="20" fill="#16202e" text-anchor="middle">
-          <text x="370" y="594">−ω₀</text><text x="600" y="594">0</text><text x="830" y="594">ω₀</text><text x="1122" y="594">ω</text>
-        </g>
-      </svg>
-    </div>
-    <div class="mod-shift-foot"><span>一语回顾</span><strong>时域乘以载波　→　频域向两侧各移一份，恰好落在 ±ω₀。</strong></div>
-  </article>
-
-  <article class="lec-card coh-card" id="coherentLab">
-    <div class="coh-head">
-      <div>
+        <span class="eng-kicker">相干解调：把频谱搬回原点</span>
         <h3>频谱要搬回原点，对本地载波有何要求？</h3>
-        <p>拖动 <b>Δf</b>，看基带频谱落在何处——它是否仍能穿过低通滤波器？</p>
+        <p>按 PPT 第 19 页的点击顺序，逐级观察频谱复制、相乘叠加与低通取出。</p>
       </div>
-      <div class="coh-readout" id="cohReadout">
-        <span>本地载波频率</span>
-        <strong>f<sub>LO</sub> = f<sub>0</sub> + <em id="cohDeltaVal">0.0</em> kHz</strong>
-        <small id="cohState">同频 · 基带落在原点</small>
+      <div class="ppt19-actions" role="group" aria-label="频谱动画控制">
+        <button type="button" class="btn primary" id="ppt19Next">下一步动画 →</button>
+        <button type="button" class="btn ghost" id="ppt19Play">▶ 播放整段</button>
+        <button type="button" class="btn ghost" id="ppt19Reset">↺ 重置</button>
       </div>
     </div>
-
-    <div class="coh-controls">
-      <label for="cohDelta">频率差 Δf <output id="cohDeltaOut">0.0 kHz</output></label>
-      <input id="cohDelta" type="range" min="0" max="8" step="0.5" value="0" aria-describedby="cohHelp" />
-      <div class="coh-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 kHz</span></div>
-      <div class="coh-presets">
-        <button type="button" class="coh-preset is-active" data-delta="0">同频 0</button>
-        <button type="button" class="coh-preset" data-delta="1">差 1 kHz</button>
-        <button type="button" class="coh-preset" data-delta="3">差 3 kHz</button>
-        <button type="button" class="coh-preset" data-delta="6">差 6 kHz</button>
-        <button type="button" id="cohSweep" class="coh-sweep">▶ 自动扫频</button>
-      </div>
-      <p id="cohHelp" class="coh-help">提示：将 Δf 自 0 缓缓增至 6 kHz，细察最下方“差频后的基带分量”与 LPF 通带窗口。</p>
-    </div>
-
-    <div class="coh-stage">
-      <svg id="cohSvg" viewBox="0 0 1200 720" role="img" aria-label="相干解调频谱搬移示意：接收信号频谱与本地载波相乘。频率差为零时，基带落在原点；频率差不为零时，基带被搬到正负频率差处，移出低通滤波器">
+    <div class="coh-stage ppt19-stage">
+      <svg id="ppt19Svg" viewBox="0 150 1200 525" role="img" aria-labelledby="ppt19SvgTitle ppt19SvgDesc">
+        <title id="ppt19SvgTitle">相干解调：把频谱搬回原点</title>
+        <desc id="ppt19SvgDesc">按 PPT 第19页复刻的频谱动画：第一段把基带频谱复制到 ±ω₀ 得到 S_AM(ω)；第二段把 S_AM(ω) 与本地载波 C(ω) 卷积，得到 −2ω₀、0、+2ω₀ 三份频谱；第三段用虚线标出低通滤波器保留的原点附近基带副本。</desc>
         <defs>
-          <marker id="cohAxisArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a8d"/></marker>
-          <marker id="cohPurpleArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cc7"/></marker>
-          <linearGradient id="cohBandFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b971" stop-opacity=".85"/><stop offset="1" stop-color="#fff8ef" stop-opacity=".25"/></linearGradient>
-          <linearGradient id="cohBandFillSoft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c58f" stop-opacity=".45"/><stop offset="1" stop-color="#fff8ef" stop-opacity=".1"/></linearGradient>
-          <g id="cohCluster">
-            <path d="M-66 0 C-56 -14 -48 -35 -35 -33 C-23 -31 -12 -10 0 -54 C12 -10 23 -31 35 -33 C48 -35 56 -14 66 0 Z" fill="url(#cohBandFill)" stroke="#e98b2b" stroke-width="2.8" stroke-linejoin="round"/>
-            <path d="M-66 0 C-52 -10 -44 -30 -34 -32 M-34 -32 C-22 -33 -12 -10 0 -54 C12 -10 22 -33 34 -32 M34 -32 C44 -30 52 -10 66 0" fill="none" stroke="#e98b2b" stroke-width="2.8" stroke-linecap="round"/>
+          <linearGradient id="ppt19Wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5edfb" stop-opacity=".38"/><stop offset="1" stop-color="#dcc0ee" stop-opacity=".7"/></linearGradient>
+          <marker id="ppt19AxisArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#080d14"/></marker>
+          <marker id="ppt19PurpleArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7030a0"/></marker>
+          <g id="ppt19Impulse"><line x1="0" y1="-3" x2="0" y2="-72" stroke="#7030a0" stroke-width="3.8" stroke-linecap="round" marker-end="url(#ppt19PurpleArrow)"/></g>
+          <g id="ppt19Spectrum">
+            <path d="M-44 0 C-41 -23 -34 -45 -23 -49 C-14 -52 -5 -44 0 -30 C5 -44 14 -52 23 -49 C34 -45 41 -23 44 0" fill="none" stroke="#ed7d31" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <use href="#ppt19Impulse"/>
           </g>
-          <g id="cohClusterSoft">
-            <path d="M-66 0 C-56 -14 -48 -35 -35 -33 C-23 -31 -12 -10 0 -54 C12 -10 23 -31 35 -33 C48 -35 56 -14 66 0 Z" fill="url(#cohBandFillSoft)" stroke="#eab16a" stroke-width="2.4" stroke-linejoin="round"/>
-          </g>
-          <g id="cohImpulse">
-            <line x1="0" y1="-8" x2="0" y2="-72" stroke="#8b5cc7" stroke-width="4" marker-end="url(#cohPurpleArrow)"/>
-          </g>
+          <clipPath id="ppt19TopLabelClip"><rect id="ppt19TopLabelReveal" x="278" y="173" width="190" height="0"/></clipPath>
+          <clipPath id="ppt19BoxClip"><rect id="ppt19BoxReveal" x="540" y="414" width="130" height="0"/></clipPath>
         </defs>
 
-        <rect width="1200" height="720" rx="18" fill="#fbfcfe"/>
+        <rect x="0" y="150" width="1200" height="525" fill="#fff"/>
+        <path d="M0 590 C150 611 280 625 455 611 C650 596 840 606 1010 617 C1100 623 1160 622 1200 614 L1200 675 L0 675 Z" fill="url(#ppt19Wash)"/>
 
-        <g font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="20">
-          <text x="42" y="44" font-weight="800" fill="#2d6cdf">① 接收信号的环境</text>
-          <text x="250" y="44" font-weight="700" fill="#5b3a8a" font-family="Georgia, 'Noto Serif SC', serif" font-size="24">S<tspan baseline-shift="sub" font-size="15">AM</tspan>(ω)</text>
-          <text x="920" y="44" fill="#6b7a8d" font-size="16">基带信息住在 ±ω₀ 附近</text>
-        </g>
-        <line x1="50" y1="150" x2="1150" y2="150" stroke="#16202e" stroke-width="2.2" marker-end="url(#cohAxisArrow)"/>
-        <line x1="600" y1="86" x2="600" y2="164" stroke="#16202e" stroke-width="2"/>
-        <line x1="370" y1="150" x2="370" y2="82" stroke="#eadfce" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <line x1="830" y1="150" x2="830" y2="82" stroke="#eadfce" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <use href="#cohClusterSoft" transform="translate(370 150)"/>
-        <use href="#cohClusterSoft" transform="translate(830 150)"/>
-        <use href="#cohImpulse" transform="translate(370 150)"/>
-        <use href="#cohImpulse" transform="translate(830 150)"/>
-        <g font-family="Georgia, 'Noto Serif SC', serif" font-size="20" fill="#16202e" text-anchor="middle">
-          <text x="370" y="184">−ω₀</text><text x="600" y="184">0</text><text x="830" y="184">ω₀</text><text x="1122" y="184">ω</text>
+        <g aria-hidden="true" font-family="'Cambria Math','Times New Roman','Noto Serif SC',serif" fill="#060b12">
+          <g id="ppt19Axes" fill="none" stroke="#080d14" stroke-width="2.3" stroke-linecap="round">
+            <line x1="64" y1="300.5" x2="509" y2="300.5" marker-end="url(#ppt19AxisArrow)"/>
+            <line x1="278.5" y1="316" x2="278.5" y2="184" marker-end="url(#ppt19AxisArrow)"/>
+            <line x1="676" y1="305.5" x2="1134" y2="305.5" marker-end="url(#ppt19AxisArrow)"/>
+            <line x1="894.5" y1="324" x2="894.5" y2="198" marker-end="url(#ppt19AxisArrow)"/>
+            <line x1="145" y1="501.5" x2="1046" y2="501.5" marker-end="url(#ppt19AxisArrow)"/>
+            <line x1="604.5" y1="520" x2="604.5" y2="395" marker-end="url(#ppt19AxisArrow)"/>
+          </g>
+
+          <g id="ppt19Ticks" text-anchor="middle" font-size="24">
+            <text x="145" y="333">−ω<tspan baseline-shift="sub" font-size="72%">0</tspan></text>
+            <text x="280" y="333">0</text>
+            <text x="414" y="333">ω<tspan baseline-shift="sub" font-size="72%">0</tspan></text>
+            <text x="497" y="328">ω</text>
+            <text x="780" y="337">−ω<tspan baseline-shift="sub" font-size="72%">0</tspan></text>
+            <text x="895" y="337">0</text>
+            <text x="995" y="337">ω<tspan baseline-shift="sub" font-size="72%">0</tspan></text>
+            <text x="1112" y="337">ω</text>
+            <text x="274" y="541">−2ω<tspan baseline-shift="sub" font-size="72%">0</tspan></text>
+            <text x="438" y="541">−ω<tspan baseline-shift="sub" font-size="72%">0</tspan></text>
+            <text x="604.5" y="541">0</text>
+            <text x="762" y="541">ω<tspan baseline-shift="sub" font-size="72%">0</tspan></text>
+            <text x="925" y="541">2ω<tspan baseline-shift="sub" font-size="72%">0</tspan></text>
+          </g>
+
+          <text x="906" y="212" font-size="29">C(ω)</text>
+          <text x="785" y="232" text-anchor="middle" font-size="22">πδ(ω+ω<tspan baseline-shift="sub" font-size="72%">0</tspan>)</text>
+          <text x="1046" y="232" text-anchor="middle" font-size="22">πδ(ω−ω<tspan baseline-shift="sub" font-size="72%">0</tspan>)</text>
+
+          <text x="598" y="241" text-anchor="middle" fill="#7030a0" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="28" font-weight="700">卷积</text>
+          <text x="600" y="288" text-anchor="middle" fill="#7030a0" font-size="56">∗</text>
+
+          <g transform="translate(780 305) scale(.78)"><use href="#ppt19Impulse"/></g>
+          <g transform="translate(994 305) scale(.78)"><use href="#ppt19Impulse"/></g>
+
+          <text x="614" y="405" font-size="26">S<tspan baseline-shift="sub" font-size="68%">AM</tspan>(ω)</text>
         </g>
 
-        <g font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="20">
-          <text x="42" y="252" font-weight="800" fill="#8b5cc7">② 本地载波</text>
-          <text x="250" y="252" font-weight="700" fill="#5b3a8a" font-family="Georgia, 'Noto Serif SC', serif" font-size="24">C(ω)</text>
-          <text x="900" y="252" fill="#6b7a8d" font-size="16">频率可调的本振“接站车”</text>
-        </g>
-        <line x1="50" y1="332" x2="1150" y2="332" stroke="#16202e" stroke-width="2.2" marker-end="url(#cohAxisArrow)"/>
-        <line x1="600" y1="270" x2="600" y2="346" stroke="#16202e" stroke-width="2"/>
-        <line x1="370" y1="332" x2="370" y2="270" stroke="#eadfce" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <line x1="830" y1="332" x2="830" y2="270" stroke="#eadfce" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <g id="cohCarrierLeft" transform="translate(370 332)"><use href="#cohImpulse"/></g>
-        <g id="cohCarrierRight" transform="translate(830 332)"><use href="#cohImpulse"/></g>
-        <text id="cohCarrierNote" x="600" y="314" text-anchor="middle" fill="#8b5cc7" font-size="16" font-weight="700">同频时，两只“接站车”正好停在 ±ω₀</text>
-        <g font-family="Georgia, 'Noto Serif SC', serif" font-size="20" fill="#16202e" text-anchor="middle">
-          <text x="370" y="366">−ω₀</text><text x="600" y="366">0</text><text x="830" y="366">ω₀</text><text x="1122" y="366">ω</text>
-        </g>
+        <g aria-hidden="true">
+          <g id="ppt19TopOrig" transform="translate(279 300)"><use href="#ppt19Spectrum" transform="scale(1 1)"/></g>
+          <g id="ppt19TopLeft" transform="translate(279 300)" opacity="0"><use href="#ppt19Spectrum"/></g>
+          <g id="ppt19TopRight" transform="translate(279 300)" opacity="0"><use href="#ppt19Spectrum"/></g>
 
-        <g font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="20">
-          <text x="42" y="428" font-weight="800" fill="#d94b45">③ 相乘后的频谱</text>
-          <text x="250" y="428" font-weight="700" fill="#5b3a8a" font-family="Georgia, 'Noto Serif SC', serif" font-size="24">Y(ω) = S<tspan baseline-shift="sub" font-size="15">AM</tspan>(ω) × C(ω)</text>
-          <text x="760" y="428" fill="#6b7a8d" font-size="16">低频副本决定能不能取出 f(t)</text>
+          <g id="ppt19BottomOuterLeft" transform="translate(438.5 502)"><use href="#ppt19Spectrum"/></g>
+          <g id="ppt19BottomOuterRight" transform="translate(761.8 502)"><use href="#ppt19Spectrum"/></g>
+          <g id="ppt19BottomInnerLeft" transform="translate(438.5 502)" opacity="0"><use href="#ppt19Spectrum"/></g>
+          <g id="ppt19BottomInnerRight" transform="translate(761.8 502)" opacity="0"><use href="#ppt19Spectrum"/></g>
+          <g id="ppt19BottomMerged" transform="translate(605.5 502) scale(1 .55)" opacity="0"><use href="#ppt19Spectrum"/></g>
+
+          <g id="ppt19LabelF" fill="#060b12" font-family="'Cambria Math','Times New Roman','Noto Serif SC',serif" font-size="24">
+            <text x="286" y="203">F(ω) + 2πA<tspan baseline-shift="sub" font-size="72%">0</tspan>δω</text>
+          </g>
+          <g id="ppt19LabelTopSam" clip-path="url(#ppt19TopLabelClip)" fill="#060b12" font-family="'Cambria Math','Times New Roman','Noto Serif SC',serif" font-size="26">
+            <text x="286" y="204">S<tspan baseline-shift="sub" font-size="68%">AM</tspan>(ω)</text>
+          </g>
+
+          <g id="ppt19LpfBox" clip-path="url(#ppt19BoxClip)">
+            <rect x="560.5" y="427" width="88.5" height="74.5" fill="none" stroke="#080d14" stroke-width="4.2" stroke-dasharray="16 11" stroke-linejoin="miter"/>
+          </g>
         </g>
-        <rect x="552" y="472" width="96" height="126" rx="16" fill="#f7f2fc" fill-opacity=".38" stroke="#8b5cc7" stroke-width="3.2" stroke-dasharray="9 6"/>
-        <text x="600" y="630" text-anchor="middle" fill="#6b3fa0" font-size="18" font-weight="800">LPF 通带</text>
-        <text x="600" y="654" text-anchor="middle" fill="#8a7a9c" font-size="15">只保留原点附近</text>
-        <line x1="50" y1="560" x2="1150" y2="560" stroke="#16202e" stroke-width="2.2" marker-end="url(#cohAxisArrow)"/>
-        <line x1="600" y1="498" x2="600" y2="578" stroke="#16202e" stroke-width="2"/>
-        <g id="cohHighLeft" transform="translate(240 560)"><use href="#cohClusterSoft"/></g>
-        <g id="cohHighRight" transform="translate(960 560)"><use href="#cohClusterSoft"/></g>
-        <g id="cohLowLeft" transform="translate(600 560)"><use href="#cohClusterSoft" transform="scale(.72)"/></g>
-        <g id="cohLowRight" transform="translate(600 560)"><use href="#cohClusterSoft" transform="scale(.72)"/></g>
-        <g font-family="Georgia, 'Noto Serif SC', serif" font-size="20" fill="#16202e" text-anchor="middle">
-          <text x="240" y="594">−2ω₀</text><text x="600" y="594">0</text><text x="960" y="594">2ω₀</text><text x="1122" y="594">ω</text>
-        </g>
-        <g font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="17" fill="#7b6a58">
-          <text x="86" y="690">高频副本 → 被 LPF 滤除</text>
-        </g>
-        <text id="cohLowLabel" x="600" y="690" text-anchor="middle" fill="#a45b16" font-size="18" font-weight="800">Δf = 0：两份基带副本在原点叠加为一份</text>
-        <text id="cohLeakLabel" x="600" y="460" text-anchor="middle" fill="#2d6cdf" font-size="16" font-weight="800">两份基带副本叠加 → 落在 LPF 内</text>
       </svg>
     </div>
-
+    <div class="ppt19-foot">
+      <span class="ppt19-step" id="ppt19StepLabel" aria-live="polite">初始 · 调制回顾</span>
+      <p class="ppt19-hint" id="ppt19Hint">F(ω) + 2πA₀δω 与 C(ω) 卷积：在 −ω₀ 和 +ω₀ 各出现一份已调信号频谱。</p>
+    </div>
   </article>
 
-  <div class="eng-diagram-grid eng-single">
+    <div class="eng-diagram-grid eng-single">
 
 
     <figure class="lec-card eng-diagram-card">
@@ -758,6 +683,6 @@
   </main>
 
   <footer><span>标准调幅 AM · 调制与解调交互课堂</span><span>探通信之理 · 守频谱之界 · 践工程之责</span></footer>
-<script src="app.js?v=20261220-waveforms"></script>
+<script src="app.js?v=20261221-ppt19"></script>
 </body>
 </html>
