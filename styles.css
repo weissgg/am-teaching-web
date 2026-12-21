@@ -35,7 +35,7 @@ code { background: #eef1f5; border-radius: 5px; padding: 1px 6px; font-size: .92
 .progress-bar { position: fixed; z-index: 130; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--red), var(--blue)); transition: width .1s linear; }
 
 /* 左侧垂直导航 */
-.sidebar { position: fixed; z-index: 90; inset: 0 auto 0 0; width: var(--sidebar-w); display: flex; flex-direction: column; gap: 22px; padding: 24px 16px 18px; background: rgba(255,255,255,.96); backdrop-filter: blur(14px); border-right: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin; }
+.sidebar { position: fixed; z-index: 90; top: 0; right: auto; bottom: 0; left: 0; width: var(--sidebar-w); display: flex; flex-direction: column; gap: 22px; padding: 24px 16px 18px; background: rgba(255,255,255,.96); backdrop-filter: blur(14px); border-right: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin; }
 .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px; font-size: 15px; }
 .brand-mark { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-weight: 800; letter-spacing: .5px; background: #17243a; box-shadow: 0 6px 14px rgba(23,36,58,.18); }
 .brand-text { min-width: 0; }
@@ -455,13 +455,13 @@ main section:not(#battle):not(#lab) .ppt-advantage { font-size: clamp(22px, 2.2v
 }
 @media (max-width: 900px) {
   body { padding-left: 0; padding-top: 62px; }
-  .sidebar { inset: 0 0 auto 0; width: 100%; height: 62px; flex-direction: row; align-items: center; gap: 12px; padding: 0 18px; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; backdrop-filter: none; }
+  .sidebar { top: 0; right: 0; bottom: auto; left: 0; width: 100%; height: 62px; flex-direction: row; align-items: center; gap: 12px; padding: 0 18px; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; backdrop-filter: none; }
   .sidebar .brand { padding: 0; }
   .brand-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 10px; font-size: 13px; }
   .menu-btn { display: grid; }
   .nav { position: fixed; top: 62px; left: 0; bottom: 0; width: min(290px, 82vw); padding: 20px 16px 28px; overflow-y: auto; background: #fff; border-right: 1px solid var(--line); box-shadow: 18px 0 40px rgba(22,32,46,.16); transform: translateX(-105%); transition: transform .24s ease; z-index: 95; }
   .nav.open { transform: none; }
-  body.nav-open::after { content: ''; position: fixed; inset: 62px 0 0; z-index: 85; background: rgba(20,30,46,.28); }
+  body.nav-open::after { content: ''; position: fixed; top: 62px; right: 0; bottom: 0; left: 0; z-index: 85; background: rgba(20,30,46,.28); }
   .section { scroll-margin-top: 78px; }
 }
 @media (max-width: 720px) {
