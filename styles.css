@@ -988,3 +988,31 @@ h1, h2, h3, .ppt-lead, .ppt-question { text-wrap: balance; }
 .nav a svg { width: 20px; height: 20px; flex: 0 0 20px; }
 .brand { font-size: 17px; }
 .brand small { font-size: 12.5px; letter-spacing: .15px; }
+
+/* ==================================================================
+   PPT 第19页动画复刻：相干解调——把频谱搬回原点
+   ================================================================== */
+.ppt19-card { margin-top: 24px; padding: 32px 34px 24px; }
+.ppt19-head { align-items: flex-start; }
+.ppt19-head p { max-width: 790px; }
+.ppt19-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.ppt19-actions .btn { white-space: nowrap; }
+.ppt19-actions .btn[disabled] { opacity: .42; cursor: not-allowed; transform: none; box-shadow: none; }
+.ppt19-stage { margin-top: 14px; padding: 0; overflow: hidden; border-radius: 18px; background: #fff; }
+.ppt19-stage svg { display: block; width: 100%; height: auto; }
+.ppt19-stage svg text { user-select: none; }
+.ppt19-foot { display: flex; align-items: baseline; gap: 14px; margin-top: 14px; padding: 0 2px; }
+.ppt19-step { flex: 0 0 auto; padding: 5px 11px; border-radius: 999px; background: #eee5f8; color: #5b3a8a; font-size: 14px; font-weight: 800; }
+.ppt19-hint { margin: 0 !important; color: #5d6b7d !important; font-size: 17px !important; font-weight: 500 !important; line-height: 1.6 !important; }
+@media (max-width: 1150px) {
+  .ppt19-head { flex-direction: column; }
+  .ppt19-actions { justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  .ppt19-card { padding: 22px 18px; }
+  .ppt19-actions .btn { padding: 10px 14px; font-size: 15px; }
+  .ppt19-foot { flex-direction: column; gap: 8px; }
+  .ppt19-stage { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ppt19-stage svg { min-width: 760px; }
+  .ppt19-hint { font-size: 15px !important; }
+}
