@@ -881,12 +881,12 @@ h1, h2, h3, .ppt-lead, .ppt-question { text-wrap: balance; }
 .lec-stage-head h3 { margin: 0 !important; color: #16202e; font-size: clamp(28px, 2.5vw, 38px) !important; font-weight: 800; line-height: 1.25; letter-spacing: -.3px; }
 #why-demod, #what-demod, #how-demod { scroll-margin-top: 96px; }
 
-/* 通信链：调制器与普通节点同色；“发得出 → 收得到 → 解得开”整句黑色 */
+/* 通信链：调制器与普通节点同色；课堂总结整句用紫色强调 */
 #why-demod .lec-chain-foot > p,
 #why-demod .lec-chain-foot > p b,
 #why-demod .lec-chain-foot > p span,
 #why-demod .lec-chain-foot .lec-chain-ask,
-#why-demod .lec-chain-foot .lec-chain-ask strong { color: #111820 !important; }
+#why-demod .lec-chain-foot .lec-chain-ask strong { color: #6b3fa0 !important; }
 
 /* 上节回顾与工程实现框图 */
 .eng-review-card { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 26px; align-items: center; margin-top: 24px; padding: 26px 30px; border-color: #dbe3f4; background: linear-gradient(180deg, #fff 0%, #fbfdff 100%); }
