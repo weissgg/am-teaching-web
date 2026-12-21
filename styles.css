@@ -629,7 +629,7 @@ h1, h2, h3, .ppt-lead, .ppt-question { text-wrap: balance; }
 .lec-eq { color: #5b3a8a; font-family: Georgia, 'Noto Serif SC', serif; font-weight: 700; white-space: nowrap; }
 .lec-analogy-key { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 6px 0 18px; padding: 18px 20px; border: 1px solid #e5d6f4; border-radius: 16px; background: #f7f1fc; color: #5b3a8a; font-size: 20px; font-weight: 700; }
 .lec-analogy-key i { color: #b09ac9; font-size: 22px; font-style: normal; }
-.lec-analogy-key b { color: var(--red); font-size: 22px; }
+.lec-analogy-key b { color: var(--blue); font-size: 22px; }
 .lec-fine-dark { margin-top: auto !important; padding-top: 14px; border-top: 1px dashed var(--line); color: #6b7a8d !important; font-size: 18px !important; }
 .lec-fine-dark b { color: #5b3a8a; }
 
@@ -1015,4 +1015,37 @@ h1, h2, h3, .ppt-lead, .ppt-question { text-wrap: balance; }
   .ppt19-stage { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .ppt19-stage svg { min-width: 760px; }
   .ppt19-hint { font-size: 15px !important; }
+}
+
+/* ==================================================================
+   感悟担当：五点感悟合成一个整体板块，板块末尾保留思考题
+   ================================================================== */
+.reflect-answers { margin-top: 18px; }
+.reflect-board { overflow: hidden; border: 1px solid #d7e3f3; border-radius: 22px; background: linear-gradient(180deg, #fff 0%, #fcfdff 100%); box-shadow: 0 14px 36px rgba(22, 43, 76, .07); }
+.reflect-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reflect-point { min-width: 0; padding: 28px 36px 29px 38px; border-top: 1px solid #e7edf5; }
+.reflect-point:nth-child(1), .reflect-point:nth-child(2) { border-top: 0; }
+.reflect-point:nth-child(odd):not(.reflect-point-last) { border-right: 1px solid #e7edf5; }
+.reflect-point-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 11px; }
+.reflect-num { font-family: var(--font-math); font-size: 17px; font-weight: 700; line-height: 1; letter-spacing: .04em; color: #8fa4c2; }
+.reflect-point .tag { font-size: 15px !important; padding: 5px 11px; }
+#reflect .reflect-point h3 { margin: 0 0 10px !important; color: #18263e; font-size: clamp(24px, 1.95vw, 30px) !important; font-weight: 800; line-height: 1.35; letter-spacing: -.2px; }
+#reflect .reflect-point p { margin: 0 !important; color: #5d6b7d !important; font-size: 20px !important; font-weight: 500; line-height: 1.72 !important; }
+.reflect-point-last { grid-column: 1 / -1; border-right: 0; padding-top: 27px; padding-bottom: 30px; background: linear-gradient(90deg, #fcf9ff 0%, #f9faff 100%); }
+.reflect-final-question { display: flex; align-items: flex-start; gap: 15px; margin: 0; padding: 24px 38px 26px; border-top: 1px solid #d3e1f8; background: linear-gradient(90deg, #edf5ff 0%, #f6faff 100%); }
+.reflect-final-tag { flex: 0 0 auto; margin-top: 3px; padding: 5px 12px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 14px; font-weight: 800; line-height: 1.5; letter-spacing: .4px; white-space: nowrap; }
+#reflect .reflect-final-question p { margin: 0 !important; color: #1a4278 !important; font-size: clamp(20px, 1.55vw, 24px) !important; font-weight: 700; line-height: 1.65 !important; }
+@media (max-width: 1050px) {
+  .reflect-points { grid-template-columns: 1fr; }
+  .reflect-point { border-right: 0 !important; border-top: 1px solid #e7edf5 !important; padding: 24px 30px 25px; }
+  .reflect-point:nth-child(1) { border-top: 0 !important; }
+}
+@media (max-width: 720px) {
+  .reflect-board { border-radius: 18px; }
+  .reflect-point { padding: 22px 20px 23px; }
+  #reflect .reflect-point h3 { font-size: 24px !important; }
+  #reflect .reflect-point p { font-size: 18px !important; }
+  .reflect-final-question { flex-direction: column; gap: 10px; padding: 22px 20px 24px; }
+  .reflect-final-tag { margin-top: 0; }
+  #reflect .reflect-final-question p { font-size: 19px !important; }
 }
