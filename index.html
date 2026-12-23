@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f7f8fa" />
   <script>document.documentElement.className = 'js';</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317243a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-family='Arial' font-weight='bold' fill='white'%3EAM%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261223-refine" />
+  <link rel="stylesheet" href="styles.css?v=20261223-refine7" />
 </head>
 <body>
   <a class="skip-link" href="#top">跳到主内容</a>
@@ -35,6 +35,7 @@
         <a href="#battle" class="nav-hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 7.6-7 9.5-4-1.9-7-4.9-7-9.5V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>红蓝对抗</span></a>
         <a href="#reflect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-2c0 3 1 5 4 6"/><path d="M19 11h-4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-2c0 3 1 5 4 6"/></svg><span>感悟担当</span></a>
         <a href="#wrapup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>总结回望</span></a>
+        <a href="#project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14l2-5h12l2 5v4H3z"/><path d="M6 18v2M16 18v2M8 9V6h6v3"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg><span>项目实践</span></a>
         <a href="#lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>实验台</span></a>
         <a href="#experiments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>参数扫描</span></a>
       </div>
@@ -135,14 +136,58 @@
     </section>
 
     <section id="why-demod" class="section reveal lecture-section">
+  <div class="lec-logic-rail" aria-label="学习路径：为何解调、何为解调、如何解调">
+    <div class="lec-rail-flow">
+      <span class="lec-rail-step"><small aria-hidden="true">01</small>为何解调</span>
+      <i class="lec-rail-arrow" aria-hidden="true">→</i>
+      <span class="lec-rail-step"><small aria-hidden="true">02</small>何为解调</span>
+      <i class="lec-rail-arrow" aria-hidden="true">→</i>
+      <span class="lec-rail-step"><small aria-hidden="true">03</small>如何解调</span>
+    </div>
+    <span class="lec-rail-note">先观全貌，再逐层深入</span>
+  </div>
   <div class="section-head">
     <span class="step">为何解调</span>
     <h2>收到高频 AM 信号，<br />为何仍听不见声音？</h2>
     <span class="badge">从现象到问题</span>
   </div>
-  <div class="lec-logic-rail" aria-label="学习路径">
-    <span>为何解调</span><i>→</i><span>何为解调</span><i>→</i><span>如何解调</span>
-  </div>
+
+  <article class="lec-card lec-sound-hook" id="soundHook">
+    <div class="lec-hook-listen">
+      <div class="lec-hook-orbit">
+        <svg class="lec-hook-svg" viewBox="0 0 200 160" aria-hidden="true">
+          <defs>
+            <linearGradient id="hookSpeakerFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4d82eb" />
+              <stop offset="1" stop-color="#7657d8" />
+            </linearGradient>
+          </defs>
+          <circle cx="90" cy="80" r="70" fill="#ffffff" fill-opacity=".72" />
+          <circle cx="90" cy="80" r="58" fill="#edf3ff" stroke="#d5e2fb" stroke-width="2" />
+          <path d="M48 70h18l25-20v60L66 90H48z" fill="url(#hookSpeakerFill)" />
+          <path class="lec-hook-wave lec-hook-wave-1" d="M103 63c8 9 8 25 0 34" fill="none" stroke="#4a78db" stroke-width="6" stroke-linecap="round" />
+          <path class="lec-hook-wave lec-hook-wave-2" d="M117 50c16 16 16 44 0 60" fill="none" stroke="#8b6bd8" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <span class="lec-hook-stage">调制之后</span>
+      <div class="lec-hook-actions">
+        <button class="audio-btn lec-hook-play" type="button" data-audio="hook-modulated" data-src="https://gcore.jsdelivr.net/gh/weissgg/am-teaching-web@main/am-modulated-web.mp3">▶ 先听调制后的声音</button>
+        <button class="audio-btn stop-btn lec-hook-stop" type="button" data-audio="stop">■ 停止</button>
+      </div>
+      <small class="lec-hook-tip">点击试听 · 约 25 秒</small>
+    </div>
+    <div class="lec-hook-copy">
+      <span class="eng-kicker">先听为快</span>
+      <h3>先听：AM 调制后的声音</h3>
+      <p class="lec-hook-lead">旋律被搬上高频，入耳却只剩难以辨认的嗡鸣。</p>
+      <ul class="lec-hook-points">
+        <li>AM 调制把语音搬上高频，完成了信号的“发射”</li>
+        <li>高频信号能远距离传输，却无法直接被人耳识别</li>
+        <li>通信链路只完成一半</li>
+      </ul>
+      <p class="lec-hook-question">这段信号里明明藏着音乐，为什么我们听不到？</p>
+    </div>
+  </article>
 
   <article class="lec-card lec-chain-card">
     <p class="lec-chain-question">小车已接收到高频 AM 信号，为何熟悉的语音仍听不见？</p>
@@ -265,8 +310,8 @@
           <rect x="128" y="70" width="482" height="132" rx="18" fill="none" stroke="#98a8ba" stroke-width="2" stroke-dasharray="9 7"/>
           <line x1="32" y1="132" x2="150" y2="132" stroke="#243247" stroke-width="2.4" marker-end="url(#engArrowNon)"/>
           <text x="24" y="94" font-family="Georgia, serif" font-size="24" fill="#16202e">S<tspan baseline-shift="sub" font-size="15">AM</tspan>(t)</text>
-          <text x="20" y="222" font-size="20" fill="#5b3a8a">已调信号</text>
-          <text x="20" y="249" font-size="20" fill="#5b3a8a">（频带信号）</text>
+          <text x="20" y="222" font-size="17.78" fill="#5b3a8a">已调信号</text>
+          <text x="20" y="249" font-size="17.78" fill="#5b3a8a">（频带信号）</text>
           <g font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="22" fill="#16202e">
             <rect x="150" y="104" width="92" height="56" rx="5" fill="#fff" stroke="#263449" stroke-width="2.4"/>
             <text x="196" y="141" text-anchor="middle">信道</text>
@@ -280,8 +325,8 @@
             <line x1="559" y1="132" x2="735" y2="132" stroke="#243247" stroke-width="2.4" marker-end="url(#engArrowNon)"/>
           </g>
           <text x="690" y="94" font-size="24" fill="#16202e">f<tspan baseline-shift="sub" font-size="15">d</tspan>(t)</text>
-          <text x="650" y="222" font-size="20" fill="#5b3a8a">调制信号</text>
-          <text x="650" y="249" font-size="20" fill="#5b3a8a">（基带信号）</text>
+          <text x="650" y="222" font-size="17.78" fill="#5b3a8a">调制信号</text>
+          <text x="650" y="249" font-size="17.78" fill="#5b3a8a">（基带信号）</text>
           <line x1="198" y1="246" x2="198" y2="163" stroke="#243247" stroke-width="2.4" marker-end="url(#engArrowNon)"/>
           <text x="198" y="287" text-anchor="middle" font-size="23" fill="#16202e">n<tspan baseline-shift="sub" font-size="14">0</tspan>(t)</text>
         </svg>
@@ -403,8 +448,8 @@
           <rect x="205" y="57" width="414" height="150" rx="18" fill="none" stroke="#98a8ba" stroke-width="2" stroke-dasharray="9 7"/>
           <line x1="24" y1="134" x2="115" y2="134" stroke="#243247" stroke-width="2.4" marker-end="url(#engArrowCoh)"/>
           <text x="20" y="94" font-family="Georgia, serif" font-size="24" fill="#16202e">S<tspan baseline-shift="sub" font-size="15">AM</tspan>(t)</text>
-          <text x="18" y="238" font-size="20" fill="#5b3a8a">已调信号</text>
-          <text x="18" y="265" font-size="20" fill="#5b3a8a">（频带信号）</text>
+          <text x="18" y="238" font-size="17.78" fill="#5b3a8a">已调信号</text>
+          <text x="18" y="265" font-size="17.78" fill="#5b3a8a">（频带信号）</text>
           <g font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="22" fill="#16202e">
             <rect x="116" y="107" width="94" height="56" rx="5" fill="#fff" stroke="#263449" stroke-width="2.4"/>
             <text x="163" y="144" text-anchor="middle">信道</text>
@@ -424,8 +469,8 @@
           <text x="368" y="94" font-size="20" fill="#16202e">s<tspan baseline-shift="sub" font-size="13">i</tspan>(t)</text>
           <text x="368" y="185" font-size="20" fill="#16202e">n<tspan baseline-shift="sub" font-size="13">i</tspan>(t)</text>
           <text x="472" y="94" font-size="20" fill="#16202e">n<tspan baseline-shift="sub" font-size="13">p</tspan>(t)</text>
-          <text x="655" y="238" font-size="20" fill="#5b3a8a">调制信号</text>
-          <text x="655" y="265" font-size="20" fill="#5b3a8a">（基带信号）</text>
+          <text x="655" y="238" font-size="17.78" fill="#5b3a8a">调制信号</text>
+          <text x="655" y="265" font-size="17.78" fill="#5b3a8a">（基带信号）</text>
           <line x1="156" y1="222" x2="156" y2="164" stroke="#243247" stroke-width="2.4" marker-end="url(#engArrowCoh)"/>
           <text x="156" y="253" text-anchor="middle" font-size="22" fill="#16202e">n(t)</text>
           <line x1="425" y1="268" x2="425" y2="163" stroke="#243247" stroke-width="2.4" marker-end="url(#engArrowCoh)"/>
@@ -635,6 +680,33 @@
         </div>
       </div>
       <div class="takeaway-strip" id="wrapupTakeaway" hidden><span>一句话带走</span><strong>互为逆过程 · 时域有门限 · 频域需同步</strong></div>
+    </section>
+
+    <section id="project" class="section reveal project-section">
+      <div class="section-head">
+        <span class="step">项目实践</span>
+        <h2>自主研发智能网联小车小组项目实践</h2>
+        <span class="badge">实践成果</span>
+      </div>
+      <article class="card project-card">
+        <div class="project-copy">
+          <span class="tag branch-b">小组项目 · 自主研发</span>
+          <h3>数据无线采集</h3>
+          <p>小车依靠底盘红外传感器保持沿长黑线前进；当检测到地图上的竖黑线时，数码管实时显示，同时将检测到的竖黑线数据经串口发送给通信板，再无线发送给手持终端。</p>
+          <ol class="project-flow" aria-label="数据采集与传输流程">
+            <li><span>红外巡线</span></li>
+            <li><i aria-hidden="true">→</i><span>识别竖黑线</span></li>
+            <li><i aria-hidden="true">→</i><span>数码管显示</span></li>
+            <li><i aria-hidden="true">→</i><span>串口发送</span></li>
+            <li><i aria-hidden="true">→</i><span>无线传输</span></li>
+            <li><i aria-hidden="true">→</i><span>手持终端</span></li>
+          </ol>
+        </div>
+        <figure class="project-photo">
+          <img loading="lazy" decoding="async" src="project-cart.png" width="472" height="560" alt="自主研发的智能网联小车硬件实拍：绿色主控电路板、扩展板、连接线与底盘车轮" />
+          <figcaption>自主研发的智能网联小车 · 硬件实拍</figcaption>
+        </figure>
+      </article>
     </section>
 
     <section id="lab" class="section reveal lab-section">
