@@ -302,7 +302,7 @@
   }
 
   function renderAll() {
-    updatePricingPanel();
+    updateImportedModeUI();
     updateLabFlag();
 
     const stage = state.stage;
@@ -355,22 +355,6 @@
         { arr: sim.base.map((v) => -(v + sim.a0)), color: '#c98a2e', width: 1.5, dash: [5, 4] }
       ]
     });
-  }
-
-  function updatePricingPanel() {
-    const a0 = state.amp * state.mod;
-    const limit = a0 / Math.SQRT2;
-    const set = (id, txt) => { const el = $(id); if (el) el.textContent = txt; };
-    set('calcMod', state.mod.toFixed(2));
-    set('calcAmp', state.amp.toFixed(2));
-    set('calcA0', a0.toFixed(2));
-    set('calcTh', limit.toFixed(2));
-    set('calcNoise', state.noise.toFixed(2));
-    const inside = state.noise <= limit;
-    set('calcJudge', a0 <= 0 ? '未调制' : inside ? '门限内' : '触发门限效应');
-    const judge = $('calcJudge');
-    if (judge) judge.style.color = a0 <= 0 ? '#a26a14' : inside ? '#1c7a52' : '#a63935';
-    updateImportedModeUI();
   }
 
   function updateLabFlag() {
@@ -507,6 +491,8 @@
   }));
 
   function judge() {
+    // 发起挑战即接管当前声音：停止正在播放的试听，并让尚未完成的异步试听不再自动响起。
+    stopAudio();
     const syncF = +($('bSyncF') || { value: state.fc }).value;
     const syncP = +($('bSyncP') || { value: 0 }).value;
     const a0 = state.amp * state.mod;
@@ -752,14 +738,22 @@
      ================================================================== */
   let audioCtx = null, currentSource = null, fileAudio = null, coherentOsc = null;
   let coherentPlayToken = 0;
+  let battlePreviewToken = 0;
+  let battlePlaybackToken = 0;
   const coherentBaseCache = {};
+
+  function clearPlaybackIndicators() {
+    document.querySelectorAll('.audio-btn').forEach((b) => b.classList.remove('playing'));
+    document.querySelectorAll('.battle-audio-preset').forEach((b) => b.classList.remove('is-playing'));
+  }
 
   function stopAudio() {
     coherentPlayToken++;
+    battlePlaybackToken++;
     if (currentSource) { try { currentSource.stop(); } catch (_) {} currentSource = null; }
     if (coherentOsc) { try { coherentOsc.stop(); } catch (_) {} coherentOsc = null; }
     if (fileAudio) { fileAudio.pause(); fileAudio.currentTime = 0; fileAudio = null; }
-    document.querySelectorAll('.audio-btn').forEach((b) => b.classList.remove('playing'));
+    clearPlaybackIndicators();
   }
 
   function playFile(src, btn) {
@@ -768,8 +762,9 @@
     fileAudio = audio;
     audio.play().catch(() => {});
     document.querySelectorAll('.audio-btn').forEach((b) => b.classList.toggle('playing', b === btn));
+    document.querySelectorAll('.battle-audio-preset').forEach((b) => b.classList.toggle('is-playing', b === btn));
     audio.onended = () => {
-      if (fileAudio === audio) { fileAudio = null; if (btn) btn.classList.remove('playing'); }
+      if (fileAudio === audio) { fileAudio = null; if (btn) btn.classList.remove('playing', 'is-playing'); }
     };
   }
 
@@ -1231,9 +1226,6 @@
 
   function updateImportedModeUI() {
     const isAudio = !!importedAudio;
-    const toggle = (id, hidden) => { const el = $(id); if (el) el.classList.toggle('hidden', hidden); };
-    toggle('battleCalc', isAudio);
-    toggle('redCardFine', isAudio);
     const caption = $('audioGraphCaption');
     if (caption) {
       caption.classList.toggle('hidden', !isAudio);
@@ -1292,7 +1284,7 @@
     scheduleRender();
   }
 
-  async function loadBattleAudio(arrayBuffer, name, playSrc, btn, param, key) {
+  async function loadBattleAudio(arrayBuffer, name, playSrc, btn, param, key, requestToken, playToken) {
     try {
       const wav = readWav(arrayBuffer);
       let info;
@@ -1331,8 +1323,11 @@
           size: arrayBuffer.byteLength
         };
       }
+      if (requestToken != null && requestToken !== battlePreviewToken) return;
       setImportedAudio(info);
-      if (playSrc) playFile(playSrc, btn || battleAddFileBtn);
+      if (playSrc && (requestToken == null || playToken === battlePlaybackToken)) {
+        playFile(playSrc, btn || battleAddFileBtn);
+      }
     } catch (err) {
       if (battleAudioMsg) battleAudioMsg.textContent = '无法读取该音频：请选择浏览器支持的 WAV / MP3 等文件。';
     }
@@ -1361,20 +1356,34 @@
       const sourceBtn = key ? document.querySelector('.audio-btn[data-audio-key="' + key + '"]') : null;
       const src = sourceBtn ? sourceBtn.dataset.src : '';
       if (!src) return;
+      stopAudio();
       setThresholdVisible(false);
       applyAudioPresetParams(btn);
       battleAudioPresets.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
+      const requestToken = ++battlePreviewToken;
+      // 切换预设时 applyAudioPresetParams 可能触发 clearImportedAudio() -> stopAudio()，
+      // 因此播放令牌要在参数同步完成后再取，避免误把本次试听判为已取消。
+      const playToken = battlePlaybackToken;
       if (battleAudioMsg) battleAudioMsg.textContent = '正在读取音频，生成波形与数据…';
       try {
         const response = await fetch(src);
         const buffer = await response.arrayBuffer();
-        await loadBattleAudio(buffer, btn.textContent.trim(), src, btn, btn.dataset.param || '', key);
+        if (requestToken !== battlePreviewToken) return;
+        await loadBattleAudio(buffer, btn.textContent.trim(), src, btn, btn.dataset.param || '', key, requestToken, playToken);
       } catch (err) {
-        if (battleAudioMsg) battleAudioMsg.textContent = '无法读取音频：请稍后重试。';
+        if (requestToken === battlePreviewToken && battleAudioMsg) battleAudioMsg.textContent = '无法读取音频：请稍后重试。';
       }
     });
   });
+
+  const pauseAudioBtn = $('pauseAudioBtn');
+  if (pauseAudioBtn) {
+    pauseAudioBtn.addEventListener('click', () => {
+      stopAudio();
+      if (battleAudioMsg) battleAudioMsg.textContent = '已暂停音乐 · 可重新点选音频或发起解调挑战。';
+    });
+  }
 
   if (battleAddFileBtn && battleAudioFile) {
     battleAddFileBtn.addEventListener('click', () => battleAudioFile.click());
@@ -1719,6 +1728,19 @@
       }
     });
   };
+
+  // 波形追问：答案默认收起，点击对应问题后才揭晓。
+  document.querySelectorAll('.lec-q-card').forEach((card) => {
+    const answer = document.getElementById(card.getAttribute('aria-controls') || '');
+    const hint = card.querySelector('.lec-q-hint');
+    if (!answer) return;
+    card.addEventListener('click', () => {
+      const open = answer.hidden;
+      answer.hidden = !open;
+      card.setAttribute('aria-expanded', String(open));
+      if (hint) hint.textContent = open ? '点击收起' : '点击揭晓';
+    });
+  });
 
   const reflectQuestion = $('reflectQuestion');
   const reflectAnswers = $('reflectAnswers');

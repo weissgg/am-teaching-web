@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f7f8fa" />
   <script>document.documentElement.className = 'js';</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317243a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-family='Arial' font-weight='bold' fill='white'%3EAM%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261221-refine" />
+  <link rel="stylesheet" href="styles.css?v=20261223-refine" />
 </head>
 <body>
   <a class="skip-link" href="#top">跳到主内容</a>
@@ -126,9 +126,9 @@
         <article class="card objective">
           <span class="tag branch-b">素养目标</span>
           <ol class="objective-list">
-            <li>养成工程权衡意识，懂得方案取舍。</li>
-            <li>恪守严谨求实的工匠精神。</li>
-            <li>体认通信对抗的价值，树立关键核心技术自主可控的信念，深植科技报国的情怀。</li>
+            <li>树立信息安全意识，理解核心技术自主可控的重要意义。</li>
+            <li>养成严谨求实的工程思维，懂得工程细节决定成败。</li>
+            <li>厚植科技报国情怀，建立责任担当与惜时笃行的信念。</li>
           </ol>
         </article>
       </div>
@@ -211,13 +211,31 @@
 
   <div class="lec-two lec-two-observe">
     <article class="lec-card lec-wave-card">
-      <h3>信息，藏在波形的哪一处？</h3>
+      <h3>信息藏在哪里？</h3>
       <figure class="lec-am-figure">
         <img loading="lazy" decoding="async" src="https://gcore.jsdelivr.net/gh/weissgg/am-teaching-web@main/am-wave-clean.svg" alt="AM 波形：蓝色高频载波在橙色包络内快速振动，包络随基带 f(t) 缓慢变化" />
       </figure>
       <div class="lec-q-row">
-        <div class="lec-q-card"><span>?</span><div><small>波形中急促振荡的是谁？</small><b>高频载波</b></div></div>
-        <div class="lec-q-card lec-q-orange"><span>?</span><div><small>外缘起伏的轮廓，又像谁？</small><b>f(t) · 基带信息</b></div></div>
+        <button class="lec-q-card" type="button" aria-expanded="false" aria-controls="waveAnswerCarrier">
+          <span class="lec-q-icon" aria-hidden="true">?</span>
+          <span class="lec-q-copy">
+            <span class="lec-q-line">
+              <small class="lec-q-question">波形中急促振荡的是谁？</small>
+              <em class="lec-q-hint">点击揭晓</em>
+            </span>
+            <b class="lec-q-answer" id="waveAnswerCarrier" hidden>高频载波</b>
+          </span>
+        </button>
+        <button class="lec-q-card lec-q-orange" type="button" aria-expanded="false" aria-controls="waveAnswerBaseband">
+          <span class="lec-q-icon" aria-hidden="true">?</span>
+          <span class="lec-q-copy">
+            <span class="lec-q-line">
+              <small class="lec-q-question">外缘起伏的轮廓，又像谁？</small>
+              <em class="lec-q-hint">点击揭晓</em>
+            </span>
+            <b class="lec-q-answer" id="waveAnswerBaseband" hidden>f(t) · 基带信息</b>
+          </span>
+        </button>
       </div>
       <p class="lec-takeaway">第一条路径：<strong>提取包络 → 非相干解调</strong></p>
     </article>
@@ -275,7 +293,7 @@
       <div>
         <span class="eng-kicker">相干解调：把频谱搬回原点</span>
         <h3>频谱要搬回原点，对本地载波有何要求？</h3>
-        <p>按 PPT 第 19 页的点击顺序，逐级观察频谱复制、相乘叠加与低通取出。</p>
+        <p>逐级观察频谱复制、相乘叠加与低通取出。</p>
       </div>
       <div class="ppt19-actions" role="group" aria-label="频谱动画控制">
         <button type="button" class="btn primary" id="ppt19Next">下一步动画 →</button>
@@ -422,15 +440,15 @@
     <article class="lec-card route-card route-a">
       <div class="route-top"><span class="route-pill">路线 A</span><span class="route-domain">时域</span></div>
       <h3>非相干解调 · 提取包络</h3>
-      <p class="route-desc">不察频谱，只读 AM 波形的外轮廓——<b>包络即基带 f(t)</b>。</p>
+      <p class="route-desc">于时域细观标准调幅波形：<b>外缘包络</b>随基带缓缓起伏，隔去直流，即可从这层轮廓中还原出我们所要的<b>基带信号 f(t)</b>。</p>
       <div class="route-flow"><span>二极管</span><i>→</i><span>RC 滤波</span><i>→</i><span>隔去直流</span><i>→</i><b>f(t)</b></div>
       <div class="route-facts"><span>无需本地载波</span><span>结构简洁</span><span>有门限效应</span></div>
     </article>
     <article class="lec-card route-card route-b">
       <div class="route-top"><span class="route-pill">路线 B</span><span class="route-domain">频域</span></div>
-      <h3>相干解调 · 频谱搬回原点</h3>
-      <p class="route-desc">以<b>本地载波</b>乘接收信号，将基带频谱自 ±ω₀ 搬回原点，再经低通滤波器提取 f(t)。</p>
-      <div class="route-flow"><span>本地载波 ×</span><i>→</i><span>搬回原点</span><i>→</i><span>LPF</span><i>→</i><b>f(t)</b></div>
+      <h3>相干解调 · 频谱部分搬回原点</h3>
+      <p class="route-desc">以<b>本地载波</b>乘接收信号，将基带频谱自 ±ω₀ 部分搬回原点，再经低通滤波器提取 f(t)。</p>
+      <div class="route-flow"><span>本地载波 ×</span><i>→</i><span>部分搬回原点</span><i>→</i><span>LPF</span><i>→</i><b>f(t)</b></div>
       <div class="route-facts"><span>依赖本地载波</span><span>必须同频同相</span><span>抗噪更佳</span></div>
     </article>
   </div>
@@ -466,14 +484,12 @@
       <div class="mission-list">
         <article class="card mission">
           <div class="mission-head"><span class="step">任务 1</span><h3>静默信道 · 无噪声截获</h3><span class="badge">噪声 = 0</span></div>
-          <p>截获一段无噪声的 AM 信号。请以通信兵的眼光，比较哪种解调方案更稳妥，并完成解调。</p>
+          <p>截获一段无噪声的 AM 信号。请以通信兵的身份，比较哪种解调方案更稳妥，并完成解调。</p>
           <div class="audio-row">
             <button class="audio-btn" data-audio="rec-env" data-audio-key="audio1" data-src="https://gcore.jsdelivr.net/gh/weissgg/am-teaching-web@main/audio1-web.mp3" title="实验3：55 kHz，相位90°，解调前的信号">▶ 音频1</button>
             <button class="audio-btn" data-audio="rec-coh" data-audio-key="audio2" data-src="https://gcore.jsdelivr.net/gh/weissgg/am-teaching-web@main/audio2-web.mp3" title="实验4：45 kHz，相位0°，解调前的信号">▶ 音频2</button>
             <button class="audio-btn stop-btn" data-audio="stop">■ 停止</button>
           </div>
-          <p class="fine">音频1、音频2 是两段不同的接收信号。先静听，再辨其差异。</p>
-          <div class="focus-question"><span>思考题</span><strong>两段接收信号差异何在？这些差异又意味着什么？</strong></div>
         </article>
         <article class="card mission">
           <div class="mission-head"><span class="step">任务 2</span><h3>分秒必争 · 限时破译</h3><span class="badge live">时间紧急</span></div>
@@ -507,7 +523,11 @@
             <label>本地载波频率 <output id="bSyncFVal">0</output> kHz<input id="bSyncF" type="range" min="0" max="80" step="5" value="0" /></label>
             <label>相位误差 φ <output id="bSyncPVal">0.00</output> rad<input id="bSyncP" type="range" min="0" max="3.14" step="0.01" value="0" /></label>
           </div>
-          <div class="battle-actions"><button id="attackBtn" class="btn primary">发起解调挑战</button><button id="randomBtn" class="btn ghost">随机开局</button></div>
+          <div class="battle-actions">
+            <button id="attackBtn" class="btn primary" type="button">发起解调挑战</button>
+            <button id="randomBtn" class="btn ghost" type="button">随机开局</button>
+            <button id="pauseAudioBtn" class="btn ghost battle-pause" type="button" title="暂停音频试听与解调挑战的音乐">⏸ 暂停音乐</button>
+          </div>
           <div class="battle-audio-row" aria-label="导入音频">
             <input id="battleAudioFile" type="file" accept="audio/*" hidden />
         <button id="battleAddFileBtn" class="btn ghost battle-audio-add" type="button">＋ 添加音频</button>
@@ -546,15 +566,6 @@
           </div>
           <p class="audio-graph-caption hidden" id="audioGraphCaption">—</p>
           <div class="mini-wave"><canvas id="battleWave" width="640" height="360"></canvas></div>
-          <div class="battle-calc" id="battleCalc">
-            <div class="calc-formula" id="calcFormula">s<sub>AM</sub>(t) = [A₀ + f(t)] · cos(ω₀t)</div>
-            <div class="calc-lines" id="calcLines">
-              <span>A₀ = m · A<sub>f</sub> = <b id="calcMod">0.70</b> × <b id="calcAmp">1.00</b> = <b id="calcA0">0.70</b></span>
-              <span>包络可跟随判据：n ≤ A₀/√2 = <b id="calcTh">0.49</b></span>
-              <span>当前信道噪声 n = <b id="calcNoise">0.08</b> → <b id="calcJudge">门限内</b></span>
-            </div>
-          </div>
-          <p class="fine" id="redCardFine">观察：噪声渐强，包络渐乱；当 n 越过 A₀/√2，包络便被噪声吞没。</p>
         </article>
       </div>
     </section>
@@ -684,6 +695,6 @@
   </main>
 
   <footer><span>标准调幅 AM · 调制与解调交互课堂</span><span>探通信之理 · 守频谱之界 · 践工程之责</span></footer>
-<script src="app.js?v=20261221-refine"></script>
+<script src="app.js?v=20261223-refine"></script>
 </body>
 </html>
