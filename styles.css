@@ -758,7 +758,7 @@ h1, h2, h3, .ppt-lead, .ppt-question { text-wrap: balance; }
   .coh-head { flex-direction: column; }
   .coh-readout { flex: 0 0 auto; width: 100%; }
   .lec-comm-flow { flex-wrap: wrap; }
-  .lec-comm-node { flex: 1 1 120px; }
+  .lec-comm-node { flex: 1 1 100px; }
   .lec-comm-flow i { display: none; }
 }
 @media (max-width: 720px) {
@@ -1084,7 +1084,7 @@ h1, h2, h3, .ppt-lead, .ppt-question { text-wrap: balance; }
 /* ==================================================================
    为何解调 · 先听一段调制后的声音
    ================================================================== */
-.lec-sound-hook { position: relative; display: grid; grid-template-columns: minmax(250px, .33fr) minmax(0, 1fr); gap: 34px; align-items: center; margin: 0 0 24px; padding: 26px 32px; overflow: hidden; border-color: #d7e2f5; background: linear-gradient(118deg, #f4f8ff 0%, #fff 46%, #faf7ff 100%); }
+.lec-sound-hook { position: relative; display: grid; grid-template-columns: minmax(250px, .33fr) minmax(0, 1fr); gap: 34px; align-items: center; margin: 24px 0 0; padding: 26px 32px; overflow: hidden; border-color: #d7e2f5; background: linear-gradient(118deg, #f4f8ff 0%, #fff 46%, #faf7ff 100%); }
 .lec-sound-hook::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 9% 46%, rgba(86,116,229,.12), transparent 31%), radial-gradient(circle at 96% 10%, rgba(130,93,215,.08), transparent 25%); pointer-events: none; }
 .lec-hook-listen, .lec-hook-copy { position: relative; z-index: 1; }
 .lec-hook-listen { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 20px 18px; border: 1px solid #d7e3f8; border-radius: 22px; background: linear-gradient(160deg, #ffffff 0%, #eef4ff 62%, #e9ecff 100%); box-shadow: 0 14px 28px rgba(45,108,223,.10), inset 0 1px 0 rgba(255,255,255,.9); }
@@ -1164,3 +1164,134 @@ h1, h2, h3, .ppt-lead, .ppt-question { text-wrap: balance; }
   .project-flow i { font-size: 14px; }
   .project-photo img { width: min(100%, 320px); border-radius: 16px; }
 }
+
+/* ==================================================================
+   三重追问 · 人耳可听声频率范围
+   ================================================================== */
+.hearing-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 18px; padding: 15px 20px; border: 1px solid #d3e2fa; border-left: 5px solid #2d6cdf; border-radius: 0 16px 16px 0; background: linear-gradient(90deg, #edf5ff 0%, #f8fbff 100%); }
+.hearing-range-tag { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; color: #2459bd; font-size: 17px; font-weight: 800; line-height: 1.5; letter-spacing: .4px; white-space: nowrap; }
+.hearing-range-tag::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #2d6cdf; box-shadow: 0 0 0 4px rgba(45,108,223,.12); }
+.hearing-range-value { flex: 0 0 auto; color: #152f5d; font-family: Georgia, 'Times New Roman', 'Noto Sans SC', serif; font-size: clamp(25px, 2vw, 31px); font-weight: 800; line-height: 1.35; letter-spacing: .2px; white-space: nowrap; }
+.hearing-range-value i { padding: 0 3px; color: #7893be; font-style: normal; }
+.hearing-range-desc { flex: 1 1 270px; min-width: 0; color: #53677f; font-size: 17px; font-weight: 500; line-height: 1.65; }
+@media (max-width: 720px) {
+  .hearing-range { align-items: flex-start; gap: 5px 12px; margin-bottom: 16px; padding: 13px 15px; border-radius: 0 14px 14px 0; }
+  .hearing-range-tag { gap: 7px; font-size: 15px; }
+  .hearing-range-value { font-size: 25px; }
+  .hearing-range-desc { flex-basis: 100%; font-size: 15px; line-height: 1.65; }
+}
+@media (max-width: 360px) {
+  .hearing-range-value { font-size: 20px; }
+}
+
+/* ==================================================================
+   相干解调 · 本振频差实验室
+   ================================================================== */
+.p19-offset { margin-top: 20px; padding: 22px 24px 18px; border: 1px solid #dbe4f5; border-radius: 20px; background: linear-gradient(180deg, #fbfdff 0%, #f8f7ff 100%); }
+.p19-offset-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 20px; margin-bottom: 14px; }
+.p19-offset-kicker { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 8px; background: #efe8fb; color: #623b9e; font-size: 15px; font-weight: 800; line-height: 1.5; letter-spacing: .5px; }
+.p19-offset-kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #8b5cc7; box-shadow: 0 0 0 3px rgba(139,92,199,.14); }
+.p19-offset-head h4 { margin: 8px 0 0; color: #17243a; font-size: clamp(24px, 1.8vw, 30px); font-weight: 800; line-height: 1.35; letter-spacing: -.2px; }
+.p19-offset-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
+.p19-df-btn { padding: 9px 16px; border: 1px solid #cfdaea; border-radius: 999px; background: #fff; color: #40546f; font-size: 16px; font-weight: 700; line-height: 1.4; white-space: nowrap; transition: border-color .2s ease, color .2s ease, background .2s ease, box-shadow .2s ease; }
+.p19-df-btn:hover { border-color: #2d6cdf; color: #2d6cdf; }
+.p19-df-btn:focus-visible { outline: 3px solid #5d8ee8; outline-offset: 2px; }
+.p19-df-btn.is-active { border-color: transparent; background: linear-gradient(135deg, #2d6cdf, #5b58de); color: #fff; box-shadow: 0 8px 18px rgba(45,108,223,.22); }
+.p19-offset-stage { overflow: hidden; border: 1px solid #e1e8f4; border-radius: 16px; background: #fbfdff; }
+.p19-offset-stage svg { display: block; width: 100%; height: auto; }
+.p19-offset-stage svg text { user-select: none; }
+.p19-offset-readout { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 14px; margin-top: 14px; }
+.p19-df-chip { display: inline-flex; align-items: center; flex: 0 0 auto; padding: 5px 12px; border-radius: 999px; background: #eaf2ff; color: #2459bd; font-size: 17px; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+.p19-offset.is-detuned .p19-df-chip { background: #fff2e2; color: #9d5915; }
+.p19-offset.is-same .p19-df-chip { background: #e9f8f0; color: #1c7a52; }
+.p19-df-msg { flex: 1 1 420px; margin: 0 !important; color: #3c506a !important; font-size: 18px !important; font-weight: 600; line-height: 1.65 !important; }
+.p19-df-verdict { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; padding: 5px 12px; border-radius: 999px; font-size: 16px; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+.p19-df-verdict::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .8; }
+.p19-df-verdict.is-blocked { background: #fff1ef; color: #b6423d; }
+.p19-df-verdict.is-ok { background: #e9f8f0; color: #1c7a52; }
+.p19-df-verdict.is-note { background: #eaf2ff; color: #2459bd; }
+.p19-df-note { margin: 10px 0 0 !important; color: #7a8ba2 !important; font-size: 14px !important; font-weight: 500; line-height: 1.65 !important; }
+@media (max-width: 1150px) {
+  .p19-offset { padding: 20px 20px 17px; }
+}
+@media (max-width: 720px) {
+  .p19-offset { margin-top: 16px; padding: 16px 14px 15px; border-radius: 18px; }
+  .p19-offset-head h4 { font-size: 24px; }
+  .p19-offset-actions { width: 100%; gap: 6px; }
+  .p19-df-btn { padding: 8px 12px; font-size: 15px; }
+  .p19-offset-stage { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .p19-offset-stage svg { min-width: 389px; }
+  #p19DfSvg text { font-size: 30px; }
+  #p19DfUnit { display: none; }
+  #p19DfSvg > g[fill="none"] line { stroke-width: 4; }
+  #p19DfSvg #p19DfCopyShape path, #p19DfSvg #p19DfCopyShape line { stroke-width: 4; }
+  .p19-offset-readout { gap: 8px 10px; margin-top: 12px; }
+  .p19-df-chip { font-size: 15px; padding: 4px 10px; }
+  .p19-df-msg { flex-basis: 100%; font-size: 16px !important; }
+  .p19-df-verdict { font-size: 15px; }
+  .p19-df-note { font-size: 13px !important; }
+}
+@media (max-width: 480px) {
+  .p19-offset-stage svg { width: calc(100% + 28px); min-width: 0; }
+  #p19DfSvg text { font-size: 36px; }
+  #p19DfSvg .p19-df-edge-label { display: none; }
+  #p19DfSvg > rect[fill="#eaf3ff"] { stroke-width: 3.2; }
+  #p19DfSvg #p19DfGhost path { stroke-width: 3.2; }
+}
+
+/* ==================================================================
+   红蓝对抗 · 点击揭示结论
+   ================================================================== */
+.battle-conclusion { display: flex; flex-direction: column; align-items: center; margin-top: 24px; }
+.conclusion-reveal { display: inline-flex; align-items: center; gap: 14px; padding: 13px 24px 13px 18px; border: 1px solid transparent; border-radius: 999px; background: linear-gradient(135deg, #243b73 0%, #4153b8 55%, #6d4ec4 100%); color: #fff; box-shadow: 0 12px 28px rgba(45,71,160,.24); transition: transform .22s ease, box-shadow .22s ease; }
+.conclusion-reveal:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(45,71,160,.30); }
+.conclusion-reveal:focus-visible { outline: 3px solid #5d8ee8; outline-offset: 4px; }
+.conclusion-reveal:active { transform: translateY(0); }
+.conclusion-reveal-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.16); color: #ffe39a; font-size: 20px; line-height: 1; }
+.conclusion-reveal-text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.conclusion-reveal-text b { font-size: 20px; font-weight: 800; line-height: 1.3; letter-spacing: 1px; }
+.conclusion-reveal-text small { margin-top: 2px; color: #d9e2ff; font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: .3px; }
+.conclusion-reveal-arrow { margin-left: 3px; color: #e4e9ff; font-size: 24px; font-weight: 700; line-height: 1; transition: transform .25s ease; }
+.conclusion-reveal.is-open .conclusion-reveal-arrow { transform: rotate(180deg); }
+.conclusion-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; margin-top: 20px; }
+.conclusion-panel:not([hidden]) { animation: conclusionIn .32s ease both; }
+@keyframes conclusionIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.conclusion-card { display: flex; align-items: flex-start; gap: 16px; min-width: 0; padding: 22px 24px; border: 1px solid #dfe6f1; border-radius: 18px; background: #fff; box-shadow: 0 10px 28px rgba(22,32,46,.06); }
+.conclusion-card p { margin: 0; color: #26384e; font-size: 19px; font-weight: 500; line-height: 1.85; }
+.conclusion-card p strong { font-weight: 800; }
+.conclusion-num { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 16px; font-weight: 700; line-height: 1; letter-spacing: .4px; }
+.conclusion-threshold { border-color: #f0d7d3; background: linear-gradient(145deg, #fffafa 0%, #fff 55%); }
+.conclusion-threshold .conclusion-num { background: #fff0ee; color: #c14a43; }
+.conclusion-threshold p strong { color: #b13f39; }
+.conclusion-coherent { border-color: #d7e3f8; background: linear-gradient(145deg, #f8fbff 0%, #fff 55%); }
+.conclusion-coherent .conclusion-num { background: #eaf2ff; color: #2d6cdf; }
+.conclusion-coherent p strong { color: #1f5bc4; }
+@media (max-width: 900px) {
+  .conclusion-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .battle-conclusion { margin-top: 20px; }
+  .conclusion-reveal { gap: 10px; padding: 11px 18px 11px 13px; }
+  .conclusion-reveal-icon { width: 34px; height: 34px; font-size: 18px; }
+  .conclusion-reveal-text b { font-size: 18px; }
+  .conclusion-reveal-text small { font-size: 12px; }
+  .conclusion-reveal-arrow { font-size: 21px; }
+  .conclusion-panel { gap: 12px; margin-top: 14px; }
+  .conclusion-card { gap: 12px; padding: 18px 16px; border-radius: 16px; }
+  .conclusion-card p { font-size: 17px; line-height: 1.78; }
+  .conclusion-num { flex-basis: 32px; width: 32px; height: 32px; border-radius: 10px; font-size: 14px; }
+}
+
+/* 三重追问：问题二点击后显示听力范围答案要点 */
+.question-list li.question-list-hint { flex-wrap: wrap; }
+.question-reveal-toggle { display: flex; flex: 1 1 0; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; min-width: 0; padding: 0; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.question-reveal-toggle:hover > span { color: #2459bd; }
+.question-reveal-toggle:focus-visible { outline: 3px solid #5d8ee8; outline-offset: 3px; }
+.question-list .hearing-range-answer { flex: 1 1 100%; width: 100%; margin: 2px 0 0 !important; }
+.question-list .hearing-range-answer:not([hidden]) { animation: answerReveal .22s ease both; }
+
+/* 第二条路径总结 */
+#secondPathTakeaway { margin-top: 16px !important; }
+
+/* 实验结论：逐条展开；只显示第一条时占满整行 */
+.conclusion-panel.is-single { grid-template-columns: 1fr; }

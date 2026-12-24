@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f7f8fa" />
   <script>document.documentElement.className = 'js';</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317243a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-family='Arial' font-weight='bold' fill='white'%3EAM%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261223-refine7" />
+  <link rel="stylesheet" href="styles.css?v=20261224-refine13" />
 </head>
 <body>
   <a class="skip-link" href="#top">跳到主内容</a>
@@ -96,7 +96,16 @@
       <article class="card insight">
         <ol class="question-list">
           <li>能否辨明对方调制的内容究竟是什么？</li>
-          <li>为何难以辨明？</li>
+          <li class="question-list-hint">
+            <button class="question-reveal-toggle" id="q2Toggle" type="button" aria-expanded="false" aria-controls="hearingRangeAnswer">
+              <span>为何难以辨明？</span><em class="click-hint" id="q2Hint">点击查看答案要点</em>
+            </button>
+            <div class="hearing-range hearing-range-answer" id="hearingRangeAnswer" role="note" aria-label="问题二的答案要点：人耳的听力范围约为 20 赫兹到 20 千赫兹" hidden>
+              <span class="hearing-range-tag">人耳的听力范围</span>
+              <strong class="hearing-range-value">约 20 Hz <i>～</i> 20 kHz</strong>
+              <span class="hearing-range-desc">正常人耳的可听声频率范围；高于 20 kHz 的超声频段，人耳无法直接感知。</span>
+            </div>
+          </li>
           <li>又该如何做，才能辨明对方调制的内容？</li>
         </ol>
         <div class="question-cta">
@@ -148,9 +157,25 @@
   </div>
   <div class="section-head">
     <span class="step">为何解调</span>
-    <h2>收到高频 AM 信号，<br />为何仍听不见声音？</h2>
+    <h2>收到AM信号，<br />为何听不见音乐？</h2>
     <span class="badge">从现象到问题</span>
   </div>
+
+  <article class="lec-card lec-chain-card">
+    <p class="lec-chain-question">小车已接收到高频 AM 信号，为何熟悉的语音仍听不见？</p>
+    <div class="lec-comm-flow" role="img" aria-label="模拟通信系统：发信源、调制器、信道、解调器、收信者">
+      <div class="lec-comm-node"><small>01</small><b>发信源</b></div><i>→</i>
+      <div class="lec-comm-node"><small>02</small><b>调制器</b></div><i>→</i>
+      <div class="lec-comm-node lec-hot-channel"><small>03</small><b>信道</b></div><i>→</i>
+      <div class="lec-comm-node lec-hot-blue"><small>04</small><b>解调器</b></div><i>→</i>
+      <div class="lec-comm-node"><small>05</small><b>收信者</b></div>
+    </div>
+    <div class="lec-chain-foot">
+      <div class="lec-noise-inject"><span>噪声</span><small>进入信道</small></div>
+      <p><b>发得出</b> → <b>收得到</b> → <b>解得开</b><span>方成完整通信</span></p>
+      <p class="lec-chain-ask">本课要补上的，正是最后一环：<strong>解调</strong>。</p>
+    </div>
+  </article>
 
   <article class="lec-card lec-sound-hook" id="soundHook">
     <div class="lec-hook-listen">
@@ -189,26 +214,6 @@
     </div>
   </article>
 
-  <article class="lec-card lec-chain-card">
-    <p class="lec-chain-question">小车已接收到高频 AM 信号，为何熟悉的语音仍听不见？</p>
-    <div class="lec-comm-flow" role="img" aria-label="数字通信系统：发信源、信源编码、信道编码、调制器、信道、解调器、信道译码、信源译码、收信者">
-      <div class="lec-comm-node"><small>01</small><b>发信源</b></div><i>→</i>
-      <div class="lec-comm-node"><small>02</small><b>信源编码</b></div><i>→</i>
-      <div class="lec-comm-node"><small>03</small><b>信道编码</b></div><i>→</i>
-      <div class="lec-comm-node"><small>04</small><b>调制器</b></div><i>→</i>
-      <div class="lec-comm-node lec-hot-channel"><small>05</small><b>信道</b></div><i>→</i>
-      <div class="lec-comm-node lec-hot-blue"><small>06</small><b>解调器</b></div><i>→</i>
-      <div class="lec-comm-node"><small>07</small><b>信道译码</b></div><i>→</i>
-      <div class="lec-comm-node"><small>08</small><b>信源译码</b></div><i>→</i>
-      <div class="lec-comm-node"><small>09</small><b>收信者</b></div>
-    </div>
-    <div class="lec-chain-foot">
-      <div class="lec-noise-inject"><span>噪声</span><small>进入信道</small></div>
-      <p><b>发得出</b> → <b>收得到</b> → <b>解得开</b><span>方成完整通信</span></p>
-      <p class="lec-chain-ask">本课要补上的，正是最后一环：<strong>解调</strong>。</p>
-    </div>
-  </article>
-
 </section>
 
 <section id="what-demod" class="section reveal lecture-section">
@@ -236,7 +241,11 @@
     <article class="lec-card lec-analogy-copy">
       <h3>我们真正想取回的，是箱中的原始语音</h3>
       <p class="lec-big-copy">发射端送出的是<b>打包后的 AM 信号</b> <span class="lec-eq">s<sub>AM</sub>(t)</span>，<br />我们真正关心的，是<b>箱中的原始语音</b> <span class="lec-eq">f(t)</span>。</p>
-      <div class="lec-definition"><span>解调的定义</span><p><b>调制</b>过程是一个频谱搬移的过程，它是将低频信号的频谱搬移到载频位置。而<b>解调</b>是将位于载频的信号频谱再搬回来，并且不失真地恢复出原始信号。</p></div>
+      <div class="lec-definition">
+        <span>解调的定义</span>
+        <p><b>调制</b>过程是一个频谱搬移的过程，它是将低频信号的频谱搬移到载频位置。</p>
+        <p><b>解调</b>是将位于载频的信号频谱再搬回来，并且不失真地恢复出原始信号。</p>
+      </div>
       <div class="lec-analogy-key"><span>把 s<sub>AM</sub>(t) 拆开</span><i>→</i><span>重新取出 f(t)</span><i>→</i><b>解调</b></div>
       <p class="lec-fine-dark">高频载波负责“运送”，<b>包络</b>里才藏着原始信息。</p>
     </article>
@@ -300,7 +309,7 @@
     </article>
   </div>
 
-    <figure class="lec-card eng-diagram-card eng-inline-diagram">
+    <figure class="lec-card eng-diagram-card eng-inline-diagram" hidden>
       <figcaption><span class="eng-kicker">工程实现</span><h3>非相干解调框图</h3></figcaption>
       <div class="eng-svg-wrap">
         <svg viewBox="0 0 760 310" role="img" aria-label="非相干解调框图：已调信号进入信道，经带通滤波器 BPF 和包络检波器 LED 后输出基带信号">
@@ -433,12 +442,69 @@
       <span class="ppt19-step" id="ppt19StepLabel" aria-live="polite">初始 · 调制回顾</span>
       <p class="ppt19-hint" id="ppt19Hint">F(ω) + 2πA₀δω 与 C(ω) 卷积：在 −ω₀ 和 +ω₀ 各出现一份已调信号频谱。</p>
     </div>
+    <p class="lec-takeaway" id="secondPathTakeaway">第二条路径：<strong>相干解调</strong></p>
+    <div class="p19-offset" id="p19DfLab">
+      <div class="p19-offset-head">
+        <div>
+          <span class="p19-offset-kicker">频差实验室</span>
+          <h4>本振有频率差 Δf，基带频谱会搬到哪里？</h4>
+        </div>
+        <div class="p19-offset-actions" role="group" aria-label="选择频谱演示步骤">
+          <button type="button" class="p19-df-btn is-active" data-df="init" aria-pressed="true">初始状态</button>
+          <button type="button" class="p19-df-btn" data-df="same" aria-pressed="false">同频</button>
+          <button type="button" class="p19-df-btn" data-df="2" aria-pressed="false">频差 2 MHz</button>
+          <button type="button" class="p19-df-btn" data-df="5" aria-pressed="false">频差 5 MHz</button>
+        </div>
+      </div>
+      <div class="p19-offset-stage">
+        <svg id="p19DfSvg" viewBox="0 0 1200 280" role="img" aria-labelledby="p19DfSvgTitle p19DfSvgDesc">
+          <title id="p19DfSvgTitle">从调制后频谱到本振频差引起的频谱搬移</title>
+          <desc id="p19DfSvgDesc">初始状态：AM 已调信号的两份频谱副本位于 −ω₀ 和 +ω₀。</desc>
+          <defs>
+            <marker id="p19DfAxisArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#263956"/></marker>
+            <marker id="p19DfImpArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7030a0"/></marker>
+            <g id="p19DfCopyShape" transform="scale(1.035)">
+              <path d="M-44 0 C-41 -23 -34 -45 -23 -49 C-14 -52 -5 -44 0 -30 C5 -44 14 -52 23 -49 C34 -45 41 -23 44 0" fill="none" stroke="#ed7d31" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="0" y1="-3" x2="0" y2="-72" stroke="#7030a0" stroke-width="3.8" stroke-linecap="round" marker-end="url(#p19DfImpArrow)"/>
+            </g>
+          </defs>
+          <rect x="0" y="0" width="1200" height="280" rx="14" fill="#fbfdff"/>
+          <g fill="none" stroke="#263956" stroke-width="2.4" stroke-linecap="round">
+            <line x1="50" y1="190" x2="1150" y2="190" marker-end="url(#p19DfAxisArrow)"/>
+            <line id="p19DfTickLine0" x1="264" y1="182" x2="264" y2="198"/>
+            <line id="p19DfTickLine1" x1="432" y1="182" x2="432" y2="198"/>
+            <line id="p19DfTickLine2" x1="600" y1="182" x2="600" y2="198"/>
+            <line id="p19DfTickLine3" x1="768" y1="182" x2="768" y2="198"/>
+            <line id="p19DfTickLine4" x1="936" y1="182" x2="936" y2="198"/>
+          </g>
+          <g fill="#40546f" font-family="'Cambria Math','Times New Roman','Noto Serif SC',serif" font-size="22" text-anchor="middle">
+            <text id="p19DfTickText0" x="264" y="232">−2ω₀</text>
+            <text id="p19DfTickText1" x="432" y="232">−ω₀</text>
+            <text id="p19DfTickText2" x="600" y="232">0</text>
+            <text id="p19DfTickText3" x="768" y="232">ω₀</text>
+            <text id="p19DfTickText4" x="936" y="232">2ω₀</text>
+            <text id="p19DfUnit" x="1152" y="56" text-anchor="end" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="18">示意 · f₀ = 6 MHz</text>
+          </g>
+          <g id="p19DfOuterLeft" transform="translate(432 190)"><use href="#p19DfCopyShape"/></g>
+          <g id="p19DfOuterRight" transform="translate(768 190)"><use href="#p19DfCopyShape"/></g>
+          <g id="p19DfInnerLeft" transform="translate(432 190)" opacity="0"><use href="#p19DfCopyShape"/></g>
+          <g id="p19DfInnerRight" transform="translate(768 190)" opacity="0"><use href="#p19DfCopyShape"/></g>
+          <g id="p19DfMerged" transform="translate(600 190)" opacity="0"><use href="#p19DfCopyShape"/></g>
+        </svg>
+      </div>
+      <div class="p19-offset-readout" role="status" aria-live="polite">
+        <span class="p19-df-chip" id="p19DfBadge">初始 · 调制后的频谱</span>
+        <p class="p19-df-msg" id="p19DfMsg">AM 已调信号占据两个边带：两份频谱副本分别位于 −ω₀ 与 +ω₀。</p>
+        <span class="p19-df-verdict is-note" id="p19DfVerdict">观察：两份边带</span>
+      </div>
+      <p class="p19-df-note">示意取载波 f₀ = 6 MHz。同频相乘后，谱峰位于 −2ω₀、0、+2ω₀；有频差时，四份副本移到 −(2f₀+Δf)、−Δf、+Δf、+(2f₀+Δf)。</p>
+    </div>
   </article>
 
-    <div class="eng-diagram-grid eng-single">
+    <div class="eng-diagram-grid eng-single" hidden>
 
 
-    <figure class="lec-card eng-diagram-card">
+    <figure class="lec-card eng-diagram-card" hidden>
       <figcaption><span class="eng-kicker">工程实现</span><h3>相干解调框图</h3></figcaption>
       <div class="eng-svg-wrap">
         <svg viewBox="0 0 760 330" role="img" aria-label="相干解调框图：已调信号进入信道，经带通滤波器 BPF 后与本地载波 cos(ω0t+φ) 相乘，再经低通滤波器 LPF 输出基带信号">
@@ -481,7 +547,7 @@
   </div>
 
 
-  <div class="lec-two route-overview">
+  <div class="lec-two route-overview" hidden>
     <article class="lec-card route-card route-a">
       <div class="route-top"><span class="route-pill">路线 A</span><span class="route-domain">时域</span></div>
       <h3>非相干解调 · 提取包络</h3>
@@ -586,7 +652,6 @@
           <audio id="demodAudio3" preload="none" data-src="https://gcore.jsdelivr.net/gh/weissgg/am-teaching-web@main/audio3-demod-web.mp3" hidden></audio>
           <audio id="demodAudio3Threshold" preload="none" data-src="https://gcore.jsdelivr.net/gh/weissgg/am-teaching-web@main/audio3-demod-threshold-web.mp3" hidden></audio>
           <div id="battleResult" class="battle-result idle" role="status" aria-live="polite"><b>静候应战</b><span>选定方案后，点击“发起解调挑战”。</span></div>
-          <div class="threshold-concept" id="thresholdConcept" hidden><b>门限效应</b>：包络检波时，一旦噪声幅度越过 A₀/√2，噪声便与载波比肩，包络被淹没；输出并非缓慢劣化，而是<b>骤然严重失真</b>。这正是包络检波的固有短板。</div>
           <div class="score-line">蓝方得分 <strong id="blueScore">0</strong> · 红方得分 <strong id="redScore">0</strong><button id="resetScoresBtn" class="tiny-btn">比分归零</button></div>
         </article>
         <article class="card red-card">
@@ -612,6 +677,26 @@
           <p class="audio-graph-caption hidden" id="audioGraphCaption">—</p>
           <div class="mini-wave"><canvas id="battleWave" width="640" height="360"></canvas></div>
         </article>
+      </div>
+      <div class="battle-conclusion" id="battleConclusion">
+        <button class="conclusion-reveal" id="conclusionRevealBtn" type="button" aria-expanded="false" aria-controls="conclusionPanel">
+          <span class="conclusion-reveal-icon" aria-hidden="true">✦</span>
+          <span class="conclusion-reveal-text">
+            <b>实验结论</b>
+            <small>点击逐条展开 · 共 2 条</small>
+          </span>
+          <span class="conclusion-reveal-arrow" aria-hidden="true">⌄</span>
+        </button>
+        <div class="conclusion-panel" id="conclusionPanel" hidden>
+          <article class="conclusion-card conclusion-threshold" hidden>
+            <span class="conclusion-num" aria-hidden="true">01</span>
+            <p><strong>门限效应：</strong>实际存在一个门限值，当输入信噪比低于这个门限值时，检波器噪声性能急剧下降，无法再进行解调。</p>
+          </article>
+          <article class="conclusion-card conclusion-coherent" hidden>
+            <span class="conclusion-num" aria-hidden="true">02</span>
+            <p><strong>相干的抗噪声性能优于非相干：</strong>在相干解调器中不存在门限效应，所以在噪声条件恶劣的情况下常采用相干解调。</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -767,6 +852,6 @@
   </main>
 
   <footer><span>标准调幅 AM · 调制与解调交互课堂</span><span>探通信之理 · 守频谱之界 · 践工程之责</span></footer>
-<script src="app.js?v=20261223-refine"></script>
+<script src="app.js?v=20261224-refine16"></script>
 </body>
 </html>

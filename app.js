@@ -4,9 +4,6 @@
   const $ = (id) => document.getElementById(id);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const TAU = Math.PI * 2;
-  const thresholdConcept = $('thresholdConcept');
-  const setThresholdVisible = (show) => { if (thresholdConcept) thresholdConcept.hidden = !show; };
-
   const DEFAULTS = { fs: 2, amp: 1, fc: 40, carrierAmp: 1, mod: 0.7, noise: 0.08, phase: 0, ferr: 0, lpf: 8 };
   const state = Object.assign({}, DEFAULTS, {
     playing: true, stage: 0, method: 'noncoherent',
@@ -485,7 +482,6 @@
       b.setAttribute('aria-pressed', String(on));
     });
     state.method = btn.dataset.method;
-    setThresholdVisible(false);
     const sc = $('syncControls');
     if (sc) sc.classList.toggle('hidden', state.method !== 'coherent');
   }));
@@ -546,7 +542,6 @@
     state.stage = state.method === 'noncoherent' ? 2 : 3;
     $('labStageName').textContent = stageNames[state.stage];
     $('labHint').textContent = shortHint;
-    setThresholdVisible(thresholdTriggered);
     playDemodAudio(thresholdTriggered, success, df, syncP);
     scheduleRender();
   }
@@ -564,10 +559,45 @@
     });
   }
 
+  const conclusionRevealBtn = $('conclusionRevealBtn');
+  const conclusionPanel = $('conclusionPanel');
+  if (conclusionRevealBtn && conclusionPanel) {
+    const conclusionTitle = conclusionRevealBtn.querySelector('b');
+    const conclusionHint = conclusionRevealBtn.querySelector('small');
+    const conclusionCards = Array.from(conclusionPanel.querySelectorAll('.conclusion-card'));
+    const conclusionHints = ['点击逐条展开 · 共 2 条', '再点一下 · 查看第二条', '已显示两条 · 再点收起'];
+    let conclusionStep = 0;
+    const setConclusionStep = (step) => {
+      conclusionStep = clamp(step, 0, conclusionCards.length);
+      conclusionPanel.hidden = conclusionStep === 0;
+      conclusionPanel.classList.toggle('is-single', conclusionStep === 1);
+      conclusionCards.forEach((card, index) => { card.hidden = index >= conclusionStep; });
+      conclusionRevealBtn.setAttribute('aria-expanded', String(conclusionStep > 0));
+      conclusionRevealBtn.classList.toggle('is-open', conclusionStep > 0);
+      if (conclusionTitle) conclusionTitle.textContent = '实验结论';
+      if (conclusionHint) conclusionHint.textContent = conclusionHints[conclusionStep] || conclusionHints[0];
+    };
+    conclusionRevealBtn.addEventListener('click', () => {
+      setConclusionStep(conclusionStep >= conclusionCards.length ? 0 : conclusionStep + 1);
+    });
+    setConclusionStep(0);
+  }
+
+  const q2Toggle = $('q2Toggle');
+  const hearingRangeAnswer = $('hearingRangeAnswer');
+  if (q2Toggle && hearingRangeAnswer) {
+    const q2Hint = $('q2Hint');
+    q2Toggle.addEventListener('click', () => {
+      const open = q2Toggle.getAttribute('aria-expanded') !== 'true';
+      q2Toggle.setAttribute('aria-expanded', String(open));
+      hearingRangeAnswer.hidden = !open;
+      if (q2Hint) q2Hint.textContent = open ? '收起答案要点' : '点击查看答案要点';
+    });
+  }
+
   const randomBtn = $('randomBtn');
   if (randomBtn) {
     randomBtn.addEventListener('click', () => {
-      setThresholdVisible(false);
       const pick = (id, lo, hi, step) => {
         const el = $(id); if (!el) return;
         el.value = Math.round((lo + Math.random() * (hi - lo)) / step) * step;
@@ -1236,7 +1266,6 @@
   }
 
   function clearImportedAudio() {
-    setThresholdVisible(false);
     if (!importedAudio) return;
     importedAudio = null;
     battleAudioPresets.forEach((b) => b.classList.remove('active'));
@@ -1279,6 +1308,15 @@
   function setImportedAudio(info) {
     importedAudio = info;
     info.plotData = buildAudioPlotData(info);
+    // 音频3 是带噪挑战音频：在原始采样上叠加确定性的细小毛刺，让红色波形一眼可见“带有噪声”。
+    if (info.key === 'audio3') {
+      const rawTrace = info.plotData;
+      const noisyTrace = new Float32Array(rawTrace.length);
+      for (let i = 0; i < rawTrace.length; i++) {
+        noisyTrace[i] = rawTrace[i] + .11 * hashNoise(i * 7919 + 101) + .035 * hashNoise(i * 104729 + 37);
+      }
+      info.plotData = noisyTrace;
+    }
     if (battleAudioMsg) battleAudioMsg.textContent = '波形与数据已就绪 · 仅在本机处理';
     updateImportedModeUI();
     scheduleRender();
@@ -1357,7 +1395,6 @@
       const src = sourceBtn ? sourceBtn.dataset.src : '';
       if (!src) return;
       stopAudio();
-      setThresholdVisible(false);
       applyAudioPresetParams(btn);
       battleAudioPresets.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1390,7 +1427,6 @@
     battleAudioFile.addEventListener('change', async () => {
       const file = battleAudioFile.files && battleAudioFile.files[0];
       if (!file) return;
-      setThresholdVisible(false);
       battleAudioPresets.forEach((b) => b.classList.remove('active'));
       if (battleImportUrl) URL.revokeObjectURL(battleImportUrl);
       battleImportUrl = URL.createObjectURL(file);
@@ -1940,6 +1976,210 @@
       p19Play.disabled = p19Busy;
       p19Play.textContent = p19Busy ? '播放中…' : (p19Step >= 3 ? '↻ 再播整段' : '▶ 播放整段');
     }
+
+    /* 本振频差实验：四步观察 S_AM(ω) → 同频相乘 → 频差 2 MHz → 频差 5 MHz。 */
+    const p19DfLab = $('p19DfLab');
+    const p19DfButtons = Array.from(document.querySelectorAll('.p19-df-btn'));
+    const p19DfNodes = {
+      outerLeft: $('p19DfOuterLeft'),
+      outerRight: $('p19DfOuterRight'),
+      innerLeft: $('p19DfInnerLeft'),
+      innerRight: $('p19DfInnerRight'),
+      merged: $('p19DfMerged')
+    };
+    const p19DfBadge = $('p19DfBadge');
+    const p19DfMsg = $('p19DfMsg');
+    const p19DfVerdict = $('p19DfVerdict');
+    const p19DfSvgDesc = $('p19DfSvgDesc');
+    const p19DfTickLines = [0, 1, 2, 3, 4].map((i) => $('p19DfTickLine' + i));
+    const p19DfTickTexts = [0, 1, 2, 3, 4].map((i) => $('p19DfTickText' + i));
+    const p19DfTickRef = { xs: [264, 432, 600, 768, 936], labels: ['−2ω₀', '−ω₀', '0', 'ω₀', '2ω₀'] };
+    const p19DfTickShiftedLabels = ['−(2ω₀+Δf)', '−Δf', '0', '+Δf', '+(2ω₀+Δf)'];
+    const p19DfProfiles = {
+      init: {
+        badge: '初始 · 调制后的频谱',
+        msg: 'AM 已调信号占据两个边带：两份频谱副本分别位于 −ω₀ 与 +ω₀。',
+        verdict: '观察：两份边带',
+        tone: 'note',
+        detuned: false,
+        desc: '初始状态：AM 已调信号的两份频谱副本分别位于 −ω₀ 和 +ω₀。'
+      },
+      same: {
+        badge: '同频 · Δf = 0',
+        msg: '与同频本地载波相乘：谱峰移到 −2ω₀、0、+2ω₀，原点处两份基带副本叠加。',
+        verdict: '基带落在原点',
+        tone: 'ok',
+        detuned: false,
+        desc: '同频相乘后，频谱出现在 −2ω₀、0、+2ω₀，其中原点处由两份基带副本叠加。'
+      },
+      '2': {
+        badge: '频差 Δf = 2 MHz',
+        msg: '内圈两份基带副本移到 −2 MHz 与 +2 MHz，外圈副本移到 −(2ω₀+Δf) 与 +(2ω₀+Δf)；四份副本互不叠加，波形保持单份幅度。',
+        verdict: '原点没有基带分量',
+        tone: 'blocked',
+        detuned: true,
+        desc: '频率差为 2 MHz 时，相乘后的四份频谱副本分别位于 −(2ω₀+2 MHz)、−2 MHz、+2 MHz、+(2ω₀+2 MHz)。'
+      },
+      '5': {
+        badge: '频差 Δf = 5 MHz',
+        msg: '内圈两份基带副本移到 −5 MHz 与 +5 MHz，离原点更远；外圈副本也随之外移。四份副本互不叠加，波形保持单份幅度。',
+        verdict: '原点没有基带分量',
+        tone: 'blocked',
+        detuned: true,
+        desc: '频率差为 5 MHz 时，相乘后的四份频谱副本分别位于 −(2ω₀+5 MHz)、−5 MHz、+5 MHz、+(2ω₀+5 MHz)。'
+      }
+    };
+    // 示意取 f0=6 MHz，比例 28 单位/MHz，中心在 x=600。
+    const p19DfLayouts = {
+      init: {
+        outerLeft: { x: 432, sy: 1, op: 1 }, outerRight: { x: 768, sy: 1, op: 1 },
+        innerLeft: { x: 432, sy: 1, op: 0 }, innerRight: { x: 768, sy: 1, op: 0 }, merged: { x: 600, sy: 1, op: 0 }
+      },
+      same: {
+        outerLeft: { x: 264, sy: .65, op: 1 }, outerRight: { x: 936, sy: .65, op: 1 },
+        innerLeft: { x: 600, sy: .65, op: 0 }, innerRight: { x: 600, sy: .65, op: 0 }, merged: { x: 600, sy: 1, op: 1 }
+      },
+      '2': {
+        outerLeft: { x: 208, sy: .65, op: 1 }, outerRight: { x: 992, sy: .65, op: 1 },
+        innerLeft: { x: 544, sy: .65, op: 1 }, innerRight: { x: 656, sy: .65, op: 1 }, merged: { x: 600, sy: 1, op: 0 }
+      },
+      '5': {
+        outerLeft: { x: 124, sy: .65, op: 1 }, outerRight: { x: 1076, sy: .65, op: 1 },
+        innerLeft: { x: 460, sy: .65, op: 1 }, innerRight: { x: 740, sy: .65, op: 1 }, merged: { x: 600, sy: 1, op: 0 }
+      }
+    };
+    const p19DfCloneLayout = (layout) => {
+      const out = {};
+      Object.keys(layout).forEach((key) => { out[key] = Object.assign({}, layout[key]); });
+      return out;
+    };
+    const p19DfState = { key: 'init', token: 0, layout: p19DfCloneLayout(p19DfLayouts.init) };
+
+    function p19DfPaint(layout) {
+      Object.keys(p19DfNodes).forEach((key) => {
+        const el = p19DfNodes[key];
+        const v = layout[key];
+        if (!el || !v) return;
+        el.setAttribute('transform', 'translate(' + v.x + ' 190)' + (v.sy === 1 ? '' : ' scale(1 ' + v.sy + ')'));
+        el.setAttribute('opacity', String(v.op));
+      });
+    }
+
+    function p19DfDescribe(key) {
+      const profile = p19DfProfiles[key];
+      if (!profile) return;
+      if (p19DfBadge) p19DfBadge.textContent = profile.badge;
+      if (p19DfMsg) p19DfMsg.textContent = profile.msg;
+      if (p19DfVerdict) {
+        p19DfVerdict.textContent = profile.verdict;
+        p19DfVerdict.classList.toggle('is-blocked', profile.tone === 'blocked');
+        p19DfVerdict.classList.toggle('is-ok', profile.tone === 'ok');
+        p19DfVerdict.classList.toggle('is-note', profile.tone === 'note');
+      }
+      if (p19DfLab) {
+        p19DfLab.classList.toggle('is-detuned', profile.detuned);
+        p19DfLab.classList.toggle('is-same', key === 'same');
+      }
+      if (p19DfSvgDesc) p19DfSvgDesc.textContent = profile.desc;
+      const tickLayout = key === 'init' || key === 'same'
+        ? p19DfTickRef
+        : { xs: [p19DfLayouts[key].outerLeft.x, p19DfLayouts[key].innerLeft.x, 600, p19DfLayouts[key].innerRight.x, p19DfLayouts[key].outerRight.x], labels: p19DfTickShiftedLabels };
+      tickLayout.xs.forEach((x, i) => {
+        if (p19DfTickLines[i]) {
+          p19DfTickLines[i].setAttribute('x1', String(x));
+          p19DfTickLines[i].setAttribute('x2', String(x));
+        }
+        if (p19DfTickTexts[i]) {
+          p19DfTickTexts[i].setAttribute('x', String(x));
+          p19DfTickTexts[i].textContent = tickLayout.labels[i];
+          p19DfTickTexts[i].classList.toggle('p19-df-edge-label', (key === '2' || key === '5') && (i === 0 || i === 4));
+        }
+      });
+      p19DfButtons.forEach((btn) => {
+        const on = btn.dataset.df === key;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+    }
+
+    function p19DfReveal(instant) {
+      const stage = p19DfSvg ? p19DfSvg.parentElement : null;
+      if (!stage || stage.scrollWidth <= stage.clientWidth + 2) return;
+      const target = (stage.scrollWidth - stage.clientWidth) / 2;
+      stage.scrollTo({ left: target, behavior: instant || p19Reduce ? 'auto' : 'smooth' });
+    }
+
+    function p19DfSet(key, animate) {
+      const target = p19DfLayouts[key];
+      if (!target) return;
+      const token = ++p19DfState.token;
+      p19DfState.key = key;
+      p19DfDescribe(key);
+      p19DfReveal(!animate);
+      if (!animate || p19Reduce || key === 'init') {
+        p19DfState.layout = p19DfCloneLayout(target);
+        p19DfPaint(p19DfState.layout);
+        return;
+      }
+      // 同频、频差 2 MHz、频差 5 MHz 都从初始的两份基带副本开始，走同一套搬移动画。
+      const from = p19DfLayouts.init;
+      p19DfState.layout = p19DfCloneLayout(from);
+      p19DfPaint(p19DfState.layout);
+      const start = performance.now();
+      // 复刻主卡片的节奏：先压扁 250 ms，再搬移 2000 ms，最后 500 ms 生长/叠合。
+      const squashMs = 250, moveMs = 2000, settleMs = 500;
+      const duration = squashMs + moveMs + settleMs;
+      const tick = (now) => {
+        if (token !== p19DfState.token) return;
+        const elapsed = now - start;
+        let layout;
+        if (elapsed < squashMs) {
+          const e = p19Ease(elapsed / squashMs);
+          const sy = 1 - .35 * e;
+          layout = p19DfCloneLayout(target);
+          layout.outerLeft = { x: from.outerLeft.x, sy, op: 1 };
+          layout.outerRight = { x: from.outerRight.x, sy, op: 1 };
+          layout.innerLeft = { x: from.innerLeft.x, sy, op: e };
+          layout.innerRight = { x: from.innerRight.x, sy, op: e };
+          layout.merged = { x: 600, sy: .55, op: 0 };
+        } else if (elapsed < squashMs + moveMs) {
+          const e = p19Ease((elapsed - squashMs) / moveMs);
+          layout = p19DfCloneLayout(target);
+          layout.outerLeft = { x: from.outerLeft.x + (target.outerLeft.x - from.outerLeft.x) * e, sy: .65, op: 1 };
+          layout.outerRight = { x: from.outerRight.x + (target.outerRight.x - from.outerRight.x) * e, sy: .65, op: 1 };
+          layout.innerLeft = { x: from.innerLeft.x + (target.innerLeft.x - from.innerLeft.x) * e, sy: .65, op: 1 };
+          layout.innerRight = { x: from.innerRight.x + (target.innerRight.x - from.innerRight.x) * e, sy: .65, op: 1 };
+          layout.merged = { x: 600, sy: .55, op: 0 };
+        } else {
+          const e = p19Ease(Math.min(1, (elapsed - squashMs - moveMs) / settleMs));
+          layout = p19DfCloneLayout(target);
+          layout.outerLeft = Object.assign({}, target.outerLeft);
+          layout.outerRight = Object.assign({}, target.outerRight);
+          if (key === 'same') {
+            // 同频：内圈两份在原点消失，叠合成的中心谱峰由小变大。
+            layout.innerLeft = { x: 600, sy: .65, op: 0 };
+            layout.innerRight = { x: 600, sy: .65, op: 0 };
+            layout.merged = { x: 600, sy: .55 + .45 * e, op: e };
+          }
+          // 有频差：四份副本互不叠加，移动到 ±Δf 后保持单份幅度，不再放大。
+        }
+        p19DfState.layout = layout;
+        p19DfPaint(p19DfState.layout);
+        if (elapsed < duration) window.requestAnimationFrame(tick);
+        else {
+          p19DfState.layout = p19DfCloneLayout(target);
+          p19DfPaint(p19DfState.layout);
+        }
+      };
+      window.requestAnimationFrame(tick);
+    }
+
+    p19DfButtons.forEach((btn) => {
+      btn.addEventListener('click', () => p19DfSet(btn.dataset.df, true));
+    });
+    if (p19Reset) p19Reset.addEventListener('click', () => p19DfSet('init', false));
+    window.addEventListener('resize', () => p19DfReveal(true));
+    p19DfSet('init', false);
 
     async function p19Phase1(token) {
       p19TopLabelReveal.setAttribute('height', '0');
